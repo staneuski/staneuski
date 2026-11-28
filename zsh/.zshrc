@@ -121,9 +121,9 @@ zinit wait'1b' lucid as'null' id-as for \
 # Load atuin after fzf to overwrite key bindings
 zinit wait'1c' lucid as'null' from'gh-r' id-as for \
     if'[[ $(uname -s) == "Linux" ]]' \
-    bpick"atuin-$(uname -p)*${$(uname -s):l}*.tar.gz" extract'!' \
+    bpick"atuin-$(uname -m)*${$(uname -s):l}*.tar.gz" extract'!' \
     atclone'./atuin init zsh >init.zsh' atpull'%atclone' \
-    src'init.zsh' nocompile'!' \
+    src'init.zsh' \
     lbin'!atuin' \
   atuinsh/atuin
 zinit wait'1b' lucid light-mode for \
@@ -135,10 +135,10 @@ zinit wait'1b' lucid light-mode for \
 
 #: TUIs, package managers {{{
 zinit wait'2' lucid as'null' from'gh-r' id-as for \
-    bpick"*${$(uname -s):l}-$(uname -p | sed 's|86_||;s|arch|rm|').tar.gz" \
+    bpick"*${$(uname -s):l}-$(uname -m | sed 's|86_||;s|arch|rm|').tar.gz" \
     lbin'!claude' id-as'claude' \
   anthropics/claude-code \
-    bpick"*${$(uname -s):l}-$(uname -p | sed 's|86_||;s|arch|rm|').tar.gz" \
+    bpick"*${$(uname -s):l}-$(uname -m | sed 's|86_||;s|arch|rm|').tar.gz" \
     lbin'!copilot' id-as'copilot' \
   @github/copilot-cli \
     atclone'
@@ -150,7 +150,7 @@ zinit wait'2' lucid as'null' from'gh-r' id-as for \
     atload"alias lg='lazygit'" \
     lbin'!lazygit' \
   jesseduffield/lazygit \
-    bpick"*$(uname -s)*$(uname -p)*.tar.gz" \
+    bpick"*$(uname -s)*$(uname -m)*.tar.gz" \
     extract'!' \
     lbin'!nvim' lman'share/man/man1/nvim.1' \
     id-as'neovim' \

@@ -35,7 +35,7 @@ mkdir -p "${PREFIX}/"{bin,etc/profile.d,include,lib{,64},opt,share/{applications
   set -euo pipefail
   PKG=atuin
   PLATFORM="unknown-$(uname -s | tr '[:upper:]' '[:lower:]')-musl" # "unknown-${OSTYPE}"
-  ARCH=$(uname -p)
+  ARCH=$(uname -m)
   DST="${STOW_PKGS}/${PKG}"
 
   mkdir -p "${DST}/"{bin,etc/profile.d,share/{bash-completion/completions,zsh/site-functions}}/
@@ -56,7 +56,7 @@ mkdir -p "${PREFIX}/"{bin,etc/profile.d,include,lib{,64},opt,share/{applications
   set -euo pipefail
   VER=0.26.1
   PKG=bat
-  ARCH=$(uname -p)
+  ARCH=$(uname -m)
   PLATFORM="unknown-${OSTYPE}"
   DST="${STOW_PKGS}/${PKG}"
 
@@ -100,7 +100,7 @@ mkdir -p "${PREFIX}/"{bin,etc/profile.d,include,lib{,64},opt,share/{applications
   VER=0.23.5
   PKG=eza
   PLATFORM="unknown-${OSTYPE}"
-  ARCH=$(uname -p)
+  ARCH=$(uname -m)
   DST="${STOW_PKGS}/${PKG}"
 
   mkdir -p "${DST}/"{bin,share/{bash-completion/completions,zsh/site-functions,man/man{1,5}}}/
@@ -144,7 +144,7 @@ mkdir -p "${PREFIX}/"{bin,etc/profile.d,include,lib{,64},opt,share/{applications
   set -euo pipefail
   VER=1.2.8
   PKG=doublecmd
-  ARCH=$(uname -p)
+  ARCH=$(uname -m)
   DST="${STOW_PKGS}/${PKG}"
 
   mkdir -p "${DST}/bin/"
@@ -189,7 +189,7 @@ mkdir -p "${PREFIX}/"{bin,etc/profile.d,include,lib{,64},opt,share/{applications
   VER=10.4.2
   PKG=fd
   PLATFORM="unknown-${OSTYPE}"
-  ARCH=$(uname -p)
+  ARCH=$(uname -m)
   DST="${STOW_PKGS}/${PKG}"
 
   mkdir -p "${DST}/"{bin,share/{bash-completion/completions,zsh/site-functions,man/man1}}/
@@ -211,7 +211,7 @@ mkdir -p "${PREFIX}/"{bin,etc/profile.d,include,lib{,64},opt,share/{applications
   VER=0.74.2
   PKG=fzf
   PLATFORM=$(uname -s | tr '[:upper:]' '[:lower:]')
-  ARCH=$(uname -p | sed 's|x86_|amd|;s|arch|rm|')
+  ARCH=$(uname -m | sed 's|x86_|amd|;s|arch|rm|')
   DST="${STOW_PKGS}/${PKG}"
 
   mkdir -p "${DST}/"{bin,etc/profile.d}/
@@ -250,7 +250,7 @@ mkdir -p "${PREFIX}/"{bin,etc/profile.d,include,lib{,64},opt,share/{applications
   PKG=lazygit
   VER=0.64.0
   PLATFORM="$(uname -s | tr '[:upper:]' '[:lower:]')"
-  ARCH="$(uname -p | sed 's|arch|rm|')"
+  ARCH="$(uname -m | sed 's|arch|rm|')"
   DST="${STOW_PKGS}/${PKG}"
 
   mkdir -p "${DST}/bin"
@@ -264,7 +264,7 @@ mkdir -p "${PREFIX}/"{bin,etc/profile.d,include,lib{,64},opt,share/{applications
 (
   PKG=lf
   PLATFORM=$(uname -s | tr '[:upper:]' '[:lower:]')
-  ARCH=$(uname -p | sed 's|x86_|amd|;s|arch|rm|')
+  ARCH=$(uname -m | sed 's|x86_|amd|;s|arch|rm|')
   DST="${STOW_PKGS}/${PKG}"
 
   mkdir -p "${DST}/bin"
@@ -282,7 +282,7 @@ mkdir -p "${PREFIX}/"{bin,etc/profile.d,include,lib{,64},opt,share/{applications
   VER=25.07.1
   PKG=helix
   PLATFORM=$(uname -s | tr '[:upper:]' '[:lower:]')
-  ARCH=$(uname -p)
+  ARCH=$(uname -m)
   DST="${STOW_PKGS}/${PKG}"
 
   mkdir -p "${DST}/"{bin,share/{bash-completion/completions,zsh/site-functions}}/
@@ -302,7 +302,7 @@ mkdir -p "${PREFIX}/"{bin,etc/profile.d,include,lib{,64},opt,share/{applications
   set -euo pipefail
   PKG=nvim
   PLATFORM=$(uname -s | tr '[:upper:]' '[:lower:]')
-  ARCH=$(uname -p | sed 's|arch|rm|')
+  ARCH=$(uname -m | sed 's|arch|rm|')
   DST="${STOW_PKGS}/${PKG}"
 
   mkdir -p "${DST}/"
@@ -366,7 +366,7 @@ mkdir -p "${PREFIX}/"{bin,etc/profile.d,include,lib{,64},opt,share/{applications
   VER=6.1.1
   PKG="paraview-${VER%.*}"
   PLATFORM=$(uname -s)
-  ARCH=$(uname -p)
+  ARCH=$(uname -m)
   PY=3.12
   DST="${STOW_PKGS}/${PKG}"
 
@@ -495,7 +495,7 @@ mkdir -p "${PREFIX}/"{bin,etc/profile.d,include,lib{,64},opt,share/{applications
 (
   PKG=yq
   PLATFORM=$(uname -s | tr '[:upper:]' '[:lower:]')
-  ARCH=$(uname -p | sed 's|x86_|amd|;s|arch|rm|')
+  ARCH=$(uname -m | sed 's|x86_|amd|;s|arch|rm|')
   DST="${STOW_PKGS}/${PKG}"
 
   mkdir -p "${DST}/"{bin,share/man/man1}/
