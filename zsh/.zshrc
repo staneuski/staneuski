@@ -135,12 +135,11 @@ zinit wait'1b' lucid light-mode for \
 
 #: TUIs, package managers {{{
 zinit wait'2' lucid as'null' from'gh-r' id-as for \
-    bpick"*${$(uname -s):l}-$(uname -m | sed 's|86_||;s|arch|rm|').tar.gz" \
-    lbin'!claude' id-as'claude' \
-  anthropics/claude-code \
-    bpick"*${$(uname -s):l}-$(uname -m | sed 's|86_||;s|arch|rm|').tar.gz" \
-    lbin'!copilot' id-as'copilot' \
-  @github/copilot-cli \
+    ver'v2.4.2' bpick"opencode-${$(uname -s):l}-$(uname -m | sed 's|86_||;s|arch|rm|').tar.gz" \
+    atclone'./opencode --completions zsh >_opencode' atpull'%atclone' \
+    atload"alias oc='opencode'" \
+    lbin'!opencode' completions \
+  anomalyco/opencode \
     atclone'
       curl -sLo _lf https://github.com/gokcehan/lf/raw/refs/heads/master/etc/lf.zsh
       curl -sLO https://github.com/gokcehan/lf/raw/refs/heads/master/lf.1

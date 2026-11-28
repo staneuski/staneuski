@@ -33,7 +33,6 @@ $env:YAZI_FILE_ONE=(Join-Path (scoop prefix git) '.\usr\bin\file.exe')
 #: eza
 Remove-Item Alias:ls -Force -ErrorAction SilentlyContinue
 Set-Alias -Name ls -Value eza
-
 Function la { eza --color=always --group-directories-first -la @args }
 Function ldot { eza --color=always --group-directories-first -ld .* @args }
 Function lD { eza --color=always --group-directories-first -lD @args }
@@ -44,17 +43,20 @@ Function lsdl { eza --color=always --group-directories-first -dl @args }
 Function lS { eza --color=always --group-directories-first -l -ssize @args }
 Function lT { eza --color=always --group-directories-first -l -snewest @args }
 
-#: git (lazy-loaded)
-function Ensure-GitAliases {
+#: git
+Function Ensure-GitAliases {
   if (-not (Get-Module git-aliases)) {
     Import-Module git-aliases -DisableNameChecking
   }
 }
 Set-Alias -Name lg -Value lazygit
 
+#: opencode
+Function oc { opencode @args }
+
 #: vi
-function vi {
-  & $env:EDITOR -u "${env:USERPROFILE}\.config\.vim\init.lua" @args
+Function vi {
+  & nvim -u "${env:USERPROFILE}\.config\.vim\init.lua" @args
 }
 
 #: zoxide helpers

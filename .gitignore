@@ -25,6 +25,7 @@
 !/Microsoft.WindowsTerminal/**
 !/nix*/**
 !/nvim/**
+!/opencode/**
 !/.OpenFOAM/**
 !/ParaView/**
 !/lazygit/**
