@@ -1,0 +1,5 @@
+[env]
+CURL_CA_BUNDLE = "/etc/ssl/certs/ca-bundle.crt"
+SPACK_ROOT = "/scratch/eng/t21206-cfd/.local/opt/spack"
+
+WM_PROJECT_SITE = "/scratch/eng/t21206-cfd/.local/share/OpenFOAM/site"

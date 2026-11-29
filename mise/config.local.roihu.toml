@@ -1,0 +1,12 @@
+[env]
+BASH_COMPLETION_USER_DIR = "{{ vars.home }}/.local/share/{{ arch(x64='x86_64', arm64='aarch64') }}/bash-completion"
+ZPFX = "{{ vars.home }}/.local/{{ arch(x64='x86_64', arm64='aarch64') }}"
+
+SPACK_USER_CACHE_PATH = "${TMPDIR:-/tmp}/spack"
+SPACK_DISABLE_LOCAL_CONFIG = "true"
+SPACK_ROOT = "/appl/soft/spack/v2026_03/spack"
+
+SBATCH_ACCOUNT = "project_2004997"
+SBATCH_ALLOC = "{{ env.SBATCH_ACCOUNT }}"
+
+WM_PROJECT_SITE = "/projappl/{{ env.SBATCH_ACCOUNT }}/.local/share/OpenFOAM/site"

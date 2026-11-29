@@ -77,12 +77,18 @@ zinit lucid as'null' from'gh-r' id-as for \
     src'init.zsh' \
     lbin'!starship' completions \
   starship/starship
-# https://github.com/ajeetdsouza/zoxide/issues/175#issuecomment-841470951
 zinit wait'1a' lucid as'null' from'gh-r' id-as for \
-    atclone'./zoxide init --cmd=cd zsh >init.zsh' \
-    atpull'%atclone' \
+    bpick"*${$(uname -s):l}*$(uname -m | sed 's|86_||;s|arch|rm|').tar.xz" extract'!' \
+    atclone'
+      ./bin/mise activate zsh >init.zsh
+      ./bin/mise completion zsh >_mise
+    ' atpull'%atclone' \
     src'init.zsh' \
+    lbin'!bin/mise' lman'share/man/man*/*' completions \
+  jdx/mise \
+    atclone'./zoxide init --cmd=cd zsh >init.zsh' atpull'%atclone' \
     atload'dq () { command zoxide query --list "$@" | head -1 }' \
+    src'init.zsh' \
     mv'completions/_zoxide -> _zoxide' \
     lbin'!zoxide' lman'man/man1/*.1' completions \
   ajeetdsouza/zoxide
@@ -96,7 +102,6 @@ zinit wait'1b' lucid as'null' id-as for \
     if'(( $+commands[fzf] ))' \
     atclone'fzf --zsh >init.zsh' atpull'%atclone' \
     atload"
-      export FZF_DEFAULT_OPTS_FILE=~/.config/fzf/fzfrc
       bindkey '^[r' fzf-history-widget
       bindkey '^Xr' fzf-history-widget
     " src'init.zsh' id-as'fzf' \
@@ -149,14 +154,6 @@ zinit wait'2' lucid as'null' from'gh-r' id-as for \
     atload"alias lg='lazygit'" \
     lbin'!lazygit' completions \
   jesseduffield/lazygit \
-    bpick"*${$(uname -s):l}*$(uname -m | sed 's|86_||;s|arch|rm|').tar.xz" extract'!' \
-    atclone'
-      ./bin/mise activate zsh >init.zsh
-      ./bin/mise completion zsh >_mise
-    ' atpull'%atclone' \
-    src'init.zsh' \
-    lbin'!bin/mise' lman'share/man/man*/*' completions \
-  jdx/mise \
     bpick"*$(uname -s)*$(uname -m)*.tar.gz" extract'!' \
     lbin'!nvim' lman'share/man/man1/nvim.1' \
     id-as'neovim' \

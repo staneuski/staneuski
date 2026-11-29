@@ -1,0 +1,6 @@
+[env]
+HOMEBREW_PREFIX = "{{ system_brew_prefix }}"
+
+[shell_alias]
+cattysh = "caffeinate -ims kitty +kitten ssh"
+tar = "COPYFILE_DISABLE=1 tar"

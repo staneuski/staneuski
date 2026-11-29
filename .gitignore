@@ -54,3 +54,4 @@ Code/**
 *.bak
 *.old
 *.prev
+*.local.toml

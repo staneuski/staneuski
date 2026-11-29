@@ -22,10 +22,6 @@ function Use-CachedInit {
 #: }}}
 
 #: Environment {{{
-$env:DISPLAY = 'localhost:0'
-$env:EDITOR = 'nvim'
-$env:PAGER = 'less'
-
 $env:YAZI_FILE_ONE=(Join-Path (scoop prefix git) '.\usr\bin\file.exe')
 #: }}}
 
@@ -64,6 +60,9 @@ Function dq { zoxide query --list $args }
 #: }}}
 
 #: Integrations {{{
+#: jdx/mise
+Use-CachedInit mise { mise activate pwsh }
+
 #: ajeetdsouza/zoxide
 Use-CachedInit zoxide { zoxide init --cmd=cd powershell }
 

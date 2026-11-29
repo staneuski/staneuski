@@ -109,8 +109,11 @@ else
   export PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;36m\]\W\[\033[00m\]❯ '
 fi
 
+#: mise
+command -v mise >/dev/null &&
+  eval -- "$(mise activate bash)"
+
 #: fzf
-export FZF_DEFAULT_OPTS_FILE="${HOME}/.config/fzf/fzfrc"
 if [[ $- == *i* ]] && command -v fzf >/dev/null; then
   eval -- "$(fzf --bash)"
   bind -x '"\er":   "__fzf_history__"'
@@ -118,9 +121,8 @@ if [[ $- == *i* ]] && command -v fzf >/dev/null; then
 fi
 
 #: atuin
-if command -v atuin >/dev/null; then
+command -v atuin >/dev/null &&
   eval -- "$(atuin init bash)"
-fi
 
 #: zoxide
 command -v zoxide >/dev/null &&

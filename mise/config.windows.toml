@@ -1,0 +1,6 @@
+[vars]
+home = "X:/home"
+xdg_config_home = "{{ vars.home }}/.config"
+
+[env]
+DISPLAY = "localhost:0"

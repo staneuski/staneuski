@@ -1,0 +1,4 @@
+[env]
+SSL_CERT_DIR = "/etc/ssl/certs"
+SSL_CERT_FILE = "{{ env.SSL_CERT_DIR }}/ca-certificates.crt"
+SPACK_ROOT = "/l/spack"
