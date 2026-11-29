@@ -9,9 +9,6 @@
 [ ! -z ${HOMEBREW_PREFIX+x} ] && [ -z ${HOMEBREW_CELLAR+x} ] && [ -f "${HOMEBREW_PREFIX/bin/brew}" ] &&
   eval "$($HOMEBREW_PREFIX/bin/brew shellenv)"
 
-[[ "${PATH}" == *nix* ]] &&
-  export PATH=$(echo $PATH | sed -E 's|/usr/local/bin:/usr/local/sbin:||; s|/usr/bin:|/usr/local/bin:/usr/local/sbin:/usr/bin:|')
-
 #: Plugin manager (zinit)
 ZINIT_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/zinit/zinit.git"
 if [ ! -d "${ZINIT_HOME}" ]; then
@@ -19,7 +16,6 @@ if [ ! -d "${ZINIT_HOME}" ]; then
   git clone https://github.com/zdharma-continuum/zinit.git "${ZINIT_HOME}"
 fi
 source "${ZINIT_HOME}/zinit.zsh"
-export MANPATH="$ZINIT[MAN_DIR]:$MANPATH"
 
 zinit lucid id-as for \
   zdharma-continuum/zinit-annex-bin-gem-node \
@@ -79,7 +75,7 @@ zinit lucid as'null' from'gh-r' id-as for \
       ./starship completions zsh >_starship
     ' atpull'%atclone' \
     src'init.zsh' \
-    lbin'!starship' \
+    lbin'!starship' completions \
   starship/starship
 # https://github.com/ajeetdsouza/zoxide/issues/175#issuecomment-841470951
 zinit wait'1a' lucid as'null' from'gh-r' id-as for \
@@ -88,14 +84,14 @@ zinit wait'1a' lucid as'null' from'gh-r' id-as for \
     src'init.zsh' \
     atload'dq () { command zoxide query --list "$@" | head -1 }' \
     mv'completions/_zoxide -> _zoxide' \
-    lbin'!zoxide' lman'man/man1/*.1' \
+    lbin'!zoxide' lman'man/man1/*.1' completions \
   ajeetdsouza/zoxide
 #: }}}
 
 #: CLIs, plugins {{{
 zinit wait'1b' lucid as'null' id-as for \
     from'gh-r' extract'!' \
-    lbin'!fd' lman'fd.1' \
+    lbin'!fd' lman'fd.1' completions \
   @sharkdp/fd \
     if'(( $+commands[fzf] ))' \
     atclone'fzf --zsh >init.zsh' atpull'%atclone' \
@@ -107,24 +103,27 @@ zinit wait'1b' lucid as'null' id-as for \
   @zdharma-continuum/null \
     from'gh-r' extract'!' \
     atclone'./rclone completion zsh _rclone' atpull'%atclone' \
-    lbin'!rclone' lman'rclone.1' \
+    lbin'!rclone' lman'rclone.1' completions \
   rclone/rclone \
     if'(( $+commands[rg] ))' \
     atload"alias -g RG='| rg'" \
   @zdharma-continuum/null \
-    from'gh-r' extract'!' \
-    atclone'./yq completion zsh >_yq' atpull'%atclone' \
+    from'gh-r' \
     mv'yq* -> yq' \
-    lbin'!yq' \
+    atclone'./yq completion zsh >_yq' atpull'%atclone' \
+    lbin'!yq' completions \
   mikefarah/yq
 
 # Load atuin after fzf to overwrite key bindings
 zinit wait'1c' lucid as'null' from'gh-r' id-as for \
     if'[[ $(uname -s) == "Linux" ]]' \
     bpick"atuin-$(uname -m)*${$(uname -s):l}*.tar.gz" extract'!' \
-    atclone'./atuin init zsh >init.zsh' atpull'%atclone' \
+    atclone'
+      ./atuin init zsh >init.zsh
+      ./atuin gen-completions --shell zsh >_atuin
+    ' atpull'%atclone' \
     src'init.zsh' \
-    lbin'!atuin' \
+    lbin'!atuin' completions \
   atuinsh/atuin
 zinit wait'1b' lucid light-mode for \
   zsh-users/zsh-autosuggestions \
@@ -144,10 +143,11 @@ zinit wait'2' lucid as'null' from'gh-r' id-as for \
       curl -sLo _lf https://github.com/gokcehan/lf/raw/refs/heads/master/etc/lf.zsh
       curl -sLO https://github.com/gokcehan/lf/raw/refs/heads/master/lf.1
     ' atpull'%atclone' \
-    lbin'!lf' lman'lf.1' \
+    lbin'!lf' lman'lf.1' completions \
   gokcehan/lf \
+    atclone'lazygit completion zsh >_lazygit' atpull'%atclone' \
     atload"alias lg='lazygit'" \
-    lbin'!lazygit' \
+    lbin'!lazygit' completions \
   jesseduffield/lazygit \
     bpick"*${$(uname -s):l}*$(uname -m | sed 's|86_||;s|arch|rm|').tar.xz" extract'!' \
     atclone'
@@ -164,11 +164,11 @@ zinit wait'2' lucid as'null' from'gh-r' id-as for \
     if'! (( $+commands[yazi] ))' \
     extract'!' \
     atpull'./ya pkg upgrade' \
-    lbin'!ya{,zi}' \
+    lbin'!ya{,zi}' completions \
   sxyazi/yazi \
     if'! (( $+commands[uv] ))' extract'!' \
     atclone'./uv generate-shell-completion zsh >_uv' atpull'%atclone' \
-    lbin'!uv*' \
+    lbin'!uv*' completions \
   @astral-sh/uv
 #: }}}
 
