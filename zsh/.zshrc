@@ -149,15 +149,18 @@ zinit wait'2' lucid as'null' from'gh-r' id-as for \
     atload"alias lg='lazygit'" \
     lbin'!lazygit' \
   jesseduffield/lazygit \
-    bpick"*$(uname -s)*$(uname -m)*.tar.gz" \
-    extract'!' \
+    bpick"*${$(uname -s):l}*$(uname -m | sed 's|86_||;s|arch|rm|').tar.xz" extract'!' \
+    atclone'
+      ./bin/mise activate zsh >init.zsh
+      ./bin/mise completion zsh >_mise
+    ' atpull'%atclone' \
+    src'init.zsh' \
+    lbin'!bin/mise' lman'share/man/man*/*' completions \
+  jdx/mise \
+    bpick"*$(uname -s)*$(uname -m)*.tar.gz" extract'!' \
     lbin'!nvim' lman'share/man/man1/nvim.1' \
     id-as'neovim' \
   neovim/neovim \
-    if'! (( $+commands[node] ))' from'gh' \
-    atinit'export NVM_DIR="${ZINIT[PLUGINS_DIR]}/nvm"' \
-    pick'nvm.sh' atload'source bash_completion' nocompile \
-  nvm-sh/nvm \
     if'! (( $+commands[yazi] ))' \
     extract'!' \
     atpull'./ya pkg upgrade' \
