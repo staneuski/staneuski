@@ -8,6 +8,10 @@ New-Item -Force -ItemType SymbolicLink -Target $configDir\bat\config -Path (bat 
 New-Item -Force -ItemType SymbolicLink -Target $configDir\bat\themes `
   -Path ((Get-Item (bat --config-file)).DirectoryName+"\themes")
 
+#: lf (the previewer must be an executable, thus a shim running preview.sh with git's sh.exe)
+New-Item -Force -ItemType SymbolicLink -Target $configDir\lf -Path $env:APPDATA\lf
+scoop shim add lf-preview "$(scoop prefix git)\bin\sh.exe" "$configDir\lf\preview.sh"
+
 #: nvim
 New-Item -Force -ItemType SymbolicLink -Target $configDir\nvim -Path $env:LOCALAPPDATA\nvim
 

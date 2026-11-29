@@ -1,0 +1,2 @@
+#: lf and sh choke on CRLF (e.g. with core.autocrlf on Windows), hence always check out with LF
+* text=auto eol=lf

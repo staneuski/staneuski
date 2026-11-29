@@ -6,6 +6,9 @@ else
   get_mime() { file --mime-type -b "$1"; }
 fi
 
+#: GNU tar (Git for Windows) takes the drive of 'X:\...' for a remote host
+[[ "${OS}" == "Windows_NT" ]] && export TAR_OPTIONS="--force-local"
+
 case "$(get_mime "$1")" in
   application/x-tar)
     tar -tf "$1"

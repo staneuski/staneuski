@@ -1,0 +1,27 @@
+# vim:fileencoding=utf-8:foldmethod=marker:foldmarker=#:{{{,}}}:syntax=sh:expandtab:ts=2:sw=2:sts=2
+#: Windows overrides for Git for Windows' sh.exe, sourced by `on-init` in lfrc
+
+#: Shell {{{
+#: Unlike on Unix, lf does not pass `--` as $0 (i.e. it runs `sh -c <cmd> <args>`), s.t. the first
+#: argument would end up in $0; hence, let sh evaluate the command after shifting it off instead.
+#: Note: the MSYS runtime parses the command line, s.t. `\\` (unless followed by `"`) becomes `\`,
+#: e.g. use `[\]` rather than `\\` to match a backslash with sed.
+set shellopts '-c:eval "shift; $1"'
+set shellflag --
+#: }}}
+
+#: Previewer {{{
+#: Must be an executable, i.e. a scoop shim running preview.sh with sh.exe (see Link-Configs.ps1)
+set previewer lf-preview
+
+#: Reload, as previews failed with preview.sh up until now
+reload
+#: }}}
+
+#: Clipboard {{{
+map Yp % printf "%s" "${fx}" >/dev/clipboard
+map Yt % cat -- ${fx} >/dev/clipboard
+#: }}}
+
+#: No job control
+map <c-z>

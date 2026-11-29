@@ -76,8 +76,8 @@ toggle() {
   sed -i'.old' "s/^set.*user_theme.*$/set user_theme ${lf}/g" \
     "${HOME}/.config/lf/lfrc"
 
-  #: vim
-  printf "runtime colors/${vim}.vim\n" >"${HOME}/.vim/colors/tokyonight.vim"
+  #: vim (~/.vim links to ~/.config/.vim, except on Windows)
+  printf "runtime colors/${vim}.vim\n" >"${HOME}/.config/.vim/colors/tokyonight.vim"
 }
 
 parse_args "$@"

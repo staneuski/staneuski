@@ -6,6 +6,11 @@ set user_theme dark
 set dupfilefmt '%b%n%e'
 set hidden true
 set mouse true
+
+#: Shell, i.e. Git for Windows' sh.exe on Windows, which needs the overrides in windows.lfrc
+set shell sh
+set shellflag -c
+cmd on-init &[ "${OS}" != Windows_NT ] || lf -remote "send ${id} source ~/.config/lf/windows.lfrc"
 #: }}}
 
 
@@ -21,11 +26,11 @@ cmd theme-toggle &{{
 map Bt theme-toggle
 
 #: https://github.com/gokcehan/lf/wiki/Integrations#eza
-cmd on-select & lf -remote "send ${id} set user_statfmt \"$(eza -ld --color=always "$f" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
+cmd on-select & lf -remote "send ${id} set user_statfmt \"$(eza -ld --color=always "$f" | sed 's/[\]/&&/g;s/"/\\"/g')\""
 
 #: https://github.com/gokcehan/lf/wiki/Integrations#starship
 cmd on-cd &{{
-  fmt="$(STARSHIP_SHELL= starship prompt | sed 's/\\/\\\\/g;s/"/\\"/g')"
+  fmt="$(STARSHIP_SHELL= starship prompt | sed 's/[\]/&&/g;s/"/\\"/g')"
   lf -remote "send ${id} set promptfmt \"${fmt}\""
   zoxide add "${PWD}"
 }}
@@ -57,12 +62,12 @@ map = push :glob-toggle<space>
 
 #: zoxide ( https://github.com/gokcehan/lf/wiki/Integrations#zoxide )
 cmd z %{{
-  res="$(zoxide query --exclude "$PWD" "$@" | sed 's/\\/\\\\/g;s/"/\\"/g')"
+  res="$(zoxide query --exclude "$PWD" "$@" | sed 's/[\]/&&/g;s/"/\\"/g')"
   lf -remote "send ${id} cd \"$res\""
 }}
 map gz push :z<space>
 cmd zi ${{
-  res="$(zoxide query -i | sed 's/\\/\\\\/g;s/"/\\"/g')"
+  res="$(zoxide query -i | sed 's/[\]/&&/g;s/"/\\"/g')"
   lf -remote "send ${id} cd \"$res\""
 }}
 #: }}}
@@ -114,6 +119,8 @@ cmd extract &{{
     lf -remote "send ${id} echoerr 'invalid .tar-file: ${f}"
     return
   fi
+  # Windows: GNU tar takes the drive of 'X:\...' for a remote host
+  [ "${OS}" = Windows_NT ] && f="$(cygpath -u "$f")"
   tar -xf "$f" && rm -rf "$f" &
   lf -remote "send ${id} :reload; echomsg 'untaping ${1} [PID=$!]'" &
 }}
@@ -122,6 +129,8 @@ map ax :extract
 #: Compress selected files
 cmd archive &{{
   set -f
+  # Windows: use POSIX paths to strip ${PWD} below
+  [ "${OS}" = Windows_NT ] && PWD="$(cygpath -u "$PWD")" && fx="$(cygpath -u $fx)"
   tar -C $PWD -caf ${1} $(echo $fx | sed -e "s~${PWD}/~~g") &&
     rm -rf $fx &
   lf -remote "send ${id} :reload; echomsg 'taping ${1} [PID=$!]'" &
@@ -147,7 +156,7 @@ map az :unxz
 # y (select for copy) and P to paste symlink
 # d (select for cut) and P to paste hard link
 cmd link %{{
-  set -- $(cat ~/.local/share/lf/files)
+  set -- $(cat "${LOCALAPPDATA:-${HOME}/.local/share}/lf/files")
   mode="$1"
   shift
   if [ "$#" -lt 1 ]; then
@@ -155,9 +164,9 @@ cmd link %{{
     exit
   fi
   case "$mode" in
-    # 'copy' mode indicates a symlink
+    # 'copy' mode indicates a symlink (native on Windows, where MSYS would copy otherwise)
     copy)
-      ln -sr -t . -- "$@";;
+      MSYS=winsymlinks:nativestrict ln -sr -t . -- "$@";;
     # while 'move' mode indicates a hard link
     move)
       ln -t . -- "$@"
