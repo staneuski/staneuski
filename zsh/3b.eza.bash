@@ -1,0 +1,11 @@
+#: ohmyzsh/plugins/eza
+alias ls='eza --color=always --group-directories-first'
+alias la='eza --color=always --group-directories-first -la'
+alias ldot='eza --color=always --group-directories-first -ld .*'
+alias lD='eza --color=always --group-directories-first -lD'
+alias lDD='eza --color=always --group-directories-first -lDa'
+alias ll='eza --color=always --group-directories-first -l'
+alias lsd='eza --color=always --group-directories-first -d'
+alias lsdl='eza --color=always --group-directories-first -dl'
+alias lS='eza --color=always --group-directories-first -l -ssize'
+alias lT='eza --color=always --group-directories-first -l -snewest'

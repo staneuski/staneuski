@@ -13,3 +13,8 @@ PAGER = "less"
 LF_DATA_HOME = "{{ xdg_data_home }}"
 FZF_DEFAULT_OPTS_FILE = "{{ vars.xdg_config_home }}/fzf/fzfrc"
 WM_PROJECT_SITE = "{{ vars.home }}/Developer/dev__foam_site"
+
+[shell_alias]
+lg = "lazygit"
+oc = "opencode"
+vi = "nvim -u ~/.config/.vim/init.lua"

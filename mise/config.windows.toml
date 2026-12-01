@@ -4,3 +4,26 @@ xdg_config_home = "{{ vars.home }}/.config"
 
 [env]
 DISPLAY = "localhost:0"
+
+[shell_alias]
+which = "Get-Command $args[0] | Select-Object -ExpandProperty Source"
+# ./zsh/*.bash.sh
+ff = "param($name) Get-ChildItem -Path . -Recurse -File -Filter $name"
+# ./zsh/*.eza.sh
+l = "eza --color=always --group-directories-first -l --classify"
+lr = "eza --color=always --group-directories-first --tree -L 2 --icons"
+lt = "eza --color=always --group-directories-first -l -smodified"
+lrt = "eza --color=always --group-directories-first -l -smodified"
+#: ohmyzsh/plugins/eza
+ls = "eza --color=always --group-directories-first"
+la = "eza --color=always --group-directories-first -la"
+ldot = "eza --color=always --group-directories-first -ld .*"
+lD = "eza --color=always --group-directories-first -lD"
+lDD = "eza --color=always --group-directories-first -lDa"
+ll = "eza --color=always --group-directories-first -l"
+lsd = "eza --color=always --group-directories-first -d"
+lsdl = "eza --color=always --group-directories-first -dl"
+lS = "eza --color=always --group-directories-first -l -ssize"
+lT = "eza --color=always --group-directories-first -l -snewest"
+#: ./zsh/*.zoxide.sh
+dq = "zoxide query --list"

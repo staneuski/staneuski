@@ -22,46 +22,33 @@ function Use-CachedInit {
 #: }}}
 
 #: Environment {{{
+#: jdx/mise
 $env:YAZI_FILE_ONE=(Join-Path (scoop prefix git) '.\usr\bin\file.exe')
 #: }}}
 
 #: Aliases {{{
-#: eza
-Remove-Item Alias:ls -Force -ErrorAction SilentlyContinue
-Set-Alias -Name ls -Value eza
-Function la { eza --color=always --group-directories-first -la @args }
-Function ldot { eza --color=always --group-directories-first -ld .* @args }
-Function lD { eza --color=always --group-directories-first -lD @args }
-Function lDD { eza --color=always --group-directories-first -lDa @args }
-Function ll { eza --color=always --group-directories-first -l @args }
-Function lsd { eza --color=always --group-directories-first -d @args }
-Function lsdl { eza --color=always --group-directories-first -dl @args }
-Function lS { eza --color=always --group-directories-first -l -ssize @args }
-Function lT { eza --color=always --group-directories-first -l -snewest @args }
-
 #: git
-Function Ensure-GitAliases {
+function Ensure-GitAliases {
   if (-not (Get-Module git-aliases)) {
     Import-Module git-aliases -DisableNameChecking
   }
 }
-Set-Alias -Name lg -Value lazygit
-
-#: opencode
-Function oc { opencode @args }
-
-#: vi
-Function vi {
-  & nvim -u "${env:USERPROFILE}\.config\.vim\init.lua" @args
-}
-
-#: zoxide helpers
-Function dq { zoxide query --list $args }
 #: }}}
 
 #: Integrations {{{
 #: jdx/mise
-Use-CachedInit mise { mise activate pwsh }
+if ($PSVersionTable.PSVersion -le [version]"7.4") {
+  $env:MISE_PWSH_CHPWD_WARNING = 0
+}
+Use-CachedInit mise {
+  mise activate pwsh
+  # https://github.com/jdx/mise/discussions/10036
+  mise --env windows shell-alias ls --no-header | Where-Object { $_.Trim() } | ForEach-Object {
+    $name, $command = $_.Trim() -split '\s+', 2
+    "Remove-Item -Force -ErrorAction Ignore -LiteralPath 'Alias:/$name'"
+    "function Global:$name { $command @args }"
+  }
+}
 
 #: ajeetdsouza/zoxide
 Use-CachedInit zoxide { zoxide init --cmd=cd powershell }

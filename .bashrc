@@ -2,129 +2,23 @@
 
 #: Source global definitions {{{
 [ -f /etc/bashrc ] &&
-  source /etc/bashrc
+  . /etc/bashrc
 [ -f /opt/etc/profile ] &&
-  source /opt/etc/profile
+  . /opt/etc/profile
 
 [ -f "${HOME}/.zshenv" ] && command -v opt-load &>/dev/null ||
-  source "${HOME}/.zshenv"
+  . "${HOME}/.zshenv"
 [ -f "${HOME}/.config/zsh/.zprofile" ] &&
-  source "${HOME}/.config/zsh/.zprofile"
-#: }}}
-
-#: Environment {{{
-[ ! -z ${HOMEBREW_PREFIX+x} ] && [ -z ${HOMEBREW_CELLAR+x} ] && [ -f "${HOMEBREW_PREFIX}/bin/brew" ] &&
-  eval "$($HOMEBREW_PREFIX/bin/brew shellenv)"
-[[ "${PATH}" == *nix* ]] &&
-  export PATH=$(echo $PATH | sed -E 's|/usr/local/bin:/usr/local/sbin:||; s|/usr/bin:|/usr/local/bin:/usr/local/sbin:/usr/bin:|')
-
-[ -z ${BASH_COMPLETION_USER_DIR+x} ] &&
-  export BASH_COMPLETION_USER_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/bash-completion"
-#: }}}
-
-#: Aliases {{{
-# BEGIN_ASHELL_PROFILE
-#: ohmyzsh/plugins/common-aliases#ls-command
-alias l='ls -lFh'
-alias la='ls -lAFh'
-alias lr='ls -tRFh'
-alias lt='ls -ltFh'
-alias ll='ls -l'
-alias ldot='ls -ld .*'
-alias lS='ls -1FSsh'
-alias lart='ls -1Fcart'
-alias lrt='ls -1Fcrt'
-alias lsr='ls -lARFh'
-alias lsn='ls -1'
-
-#: ohmyzsh/plugins/common-aliases#file-handling
-alias cp='cp -i'
-alias mv='mv -i'
-alias rm='rm -i'
-alias dud='du -d 1 -h'
-alias duf='du -sh'
-alias t='tail -f'
-
-#: ohmyzsh/plugins/common-aliases#find-and-grep
-alias grep='grep --color'
-alias sgrep='grep -R -n -H -C 5 --exclude-dir={.git,.svn,CVS}'
-alias ff='find . -type f -name'
-# END_ASHELL_PROFILE
-command -v fd >/dev/null &&
-  alias fd='find . -type d -name'
-
-#: ohmyzsh/plugins/eza
-if command -v eza >/dev/null; then
-  alias l='eza --color=always --group-directories-first -l --classify'
-  alias ls='eza --color=always --group-directories-first'
-  alias la='eza --color=always --group-directories-first -la'
-  alias lr='eza --color=always --group-directories-first --tree -L 2 --icons'
-  alias lt='eza --color=always --group-directories-first -l -smodified'
-  alias ldot='eza --color=always --group-directories-first -ld .*'
-  alias lD='eza --color=always --group-directories-first -lD'
-  alias lDD='eza --color=always --group-directories-first -lDa'
-  alias ll='eza --color=always --group-directories-first -l'
-  alias lsd='eza --color=always --group-directories-first -d'
-  alias lsdl='eza --color=always --group-directories-first -dl'
-  alias lS='eza --color=always --group-directories-first -l -ssize'
-  alias lT='eza --color=always --group-directories-first -l -snewest'
-  alias lrt='eza --color=always --group-directories-first -l -smodified'
-fi
-
-#: ohmyzsh/plugins/kitty
-if [ ${TERM} == 'xterm-kitty' ]; then
-  alias kssh='kitty +kitten ssh'
-  alias kssh-slow='infocmp -a xterm-kitty | ssh myserver tic -x -o \~/.terminfo /dev/stdin'
-  alias kitty-theme='kitty +kitten themes'
-fi
-
-#: neovim
-if command -v nvim >/dev/null; then
-  export EDITOR='nvim -u ${HOME}/.vim/init.lua'
-  alias vi="${EDITOR}"
-fi
-
-#: lazygit
-command -v lazygit >/dev/null &&
-  alias lg='lazygit'
-
-#: slurm
-if command -v squeue >/dev/null; then
-  alias qstat='squeue --format="%i;%j;%T;%M;%P;%.3D;%R" --me | column -s=";" -t'
-  alias qyaml='squeue --format="%i;%j;%T;%M;%S;%P;%D;%R" --me | yq -p=csv --csv-separator=";" -o=yaml'
-  alias qdel='scancel'
-  alias qsub='sbatch'
-fi
-
-#: zoxide
-command -v zoxide >/dev/null &&
-  dq() { command zoxide query --list "$@" | head -1; }
+  . "${HOME}/.config/zsh/.zprofile"
 #: }}}
 
 #: Integrations {{{
-#: starship
-if [[ ! $(uname -m) =~ ^mips.* ]] && command -v starship >/dev/null; then
-  eval -- "$(starship init bash --print-full-init)"
-else
-  export PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;36m\]\W\[\033[00m\]❯ '
+if [ -d "${ZDOTDIR}" ]; then
+  for _rc in "${ZDOTDIR}"/*; do
+    _command="${_rc##*/}"; _command="${_command#*.}"; _command="${_command%%.*}"
+    [ -f "${_rc}" ] && command -v "${_command}" >/dev/null &&
+      . "${_rc}"
+  done
+  unset _rc _command
 fi
-
-#: mise
-command -v mise >/dev/null &&
-  eval -- "$(mise activate bash)"
-
-#: fzf
-if [[ $- == *i* ]] && command -v fzf >/dev/null; then
-  eval -- "$(fzf --bash)"
-  bind -x '"\er":   "__fzf_history__"'
-  bind -x '"\C-xr": "__fzf_history__"'
-fi
-
-#: atuin
-command -v atuin >/dev/null &&
-  eval -- "$(atuin init bash)"
-
-#: zoxide
-command -v zoxide >/dev/null &&
-  eval "$(zoxide init --cmd=cd bash)"
 #: }}}

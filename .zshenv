@@ -1,7 +1,7 @@
 # vim:fileencoding=utf-8:foldmethod=marker
 #: Environment {{{
 #: zsh dotfiles
-export ZDOTDIR="${XDG_CONFIG_HOME:-$HOME/.config}/zsh"
+export ZDOTDIR="${XDG_CONFIG_HOME:-${HOME}/.config}/zsh"
 
 #: History
 if [ -n "${BASH_VERSION-}" ]; then
@@ -11,7 +11,7 @@ elif [ -n "${ZSH_VERSION-}" ]; then
 else
   HISTFILE=''
 fi
-export HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/${HISTFILE}/history"
+export HISTFILE="${XDG_STATE_HOME:-${HOME}/.local/state}/${HISTFILE}/history"
 export HISTSIZE=1000000
 export HISTDUP=erase
 export SAVEHIST="${HISTSIZE}"

@@ -6,13 +6,10 @@
 #: }}}
 
 #: Environment {{{
-[ ! -z ${HOMEBREW_PREFIX+x} ] && [ -z ${HOMEBREW_CELLAR+x} ] && [ -f "${HOMEBREW_PREFIX/bin/brew}" ] &&
-  eval "$($HOMEBREW_PREFIX/bin/brew shellenv)"
-
 #: Plugin manager (zinit)
-ZINIT_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/zinit/zinit.git"
+ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 if [ ! -d "${ZINIT_HOME}" ]; then
-  mkdir -p "$(dirname ${ZINIT_HOME})"
+  mkdir -p $(dirname "${ZINIT_HOME}")
   git clone https://github.com/zdharma-continuum/zinit.git "${ZINIT_HOME}"
 fi
 source "${ZINIT_HOME}/zinit.zsh"
@@ -27,7 +24,7 @@ zinit lucid id-as for \
 #: https://sheerun.net/2014/03/21/how-to-boost-your-vim-productivity/ (VII)
 function fancy-ctrl-z() {
   if [[ $#BUFFER -eq 0 ]]; then
-    BUFFER="fg"
+    BUFFER='fg'
     zle accept-line
   else
     zle push-input
@@ -65,10 +62,6 @@ bindkey '^X^E' edit-command-line
 #: }}}
 
 #: prompt, cd, ls {{{
-#: Terminal tab
-[[ $(uname -s) == 'Linux' ]] &&
-  export PROMPT_COMMAND='echo -ne "\033]0;${HOSTNAME}:${PWD}\007"'
-
 zinit lucid as'null' from'gh-r' id-as for \
     atclone'
       ./starship init zsh >init.zsh
@@ -87,7 +80,7 @@ zinit wait'1a' lucid as'null' from'gh-r' id-as for \
     lbin'!bin/mise' lman'share/man/man*/*' completions \
   jdx/mise \
     atclone'./zoxide init --cmd=cd zsh >init.zsh' atpull'%atclone' \
-    atload'dq () { command zoxide query --list "$@" | head -1 }' \
+    atload'source ${ZDOTDIR}/*.zoxide.sh' \
     src'init.zsh' \
     mv'completions/_zoxide -> _zoxide' \
     lbin'!zoxide' lman'man/man1/*.1' completions \
@@ -121,7 +114,6 @@ zinit wait'1b' lucid as'null' id-as for \
 
 # Load atuin after fzf to overwrite key bindings
 zinit wait'1c' lucid as'null' from'gh-r' id-as for \
-    if'[[ $(uname -s) == "Linux" ]]' \
     bpick"atuin-$(uname -m)*${$(uname -s):l}*.tar.gz" extract'!' \
     atclone'
       ./atuin init zsh >init.zsh
@@ -139,9 +131,11 @@ zinit wait'1b' lucid light-mode for \
 
 #: TUIs, package managers {{{
 zinit wait'2' lucid as'null' from'gh-r' id-as for \
-    ver'v2.4.2' bpick"opencode-${$(uname -s):l}-$(uname -m | sed 's|86_||;s|arch|rm|').tar.gz" \
+    if'! (( $+commands[brew] ))' \
+    atload'source ${ZDOTDIR}/*.brew.sh' \
+  @zdharma-continuum/null \
+    ver'v2.4.3' bpick"opencode-${$(uname -s):l}-$(uname -m | sed 's|86_||;s|arch|rm|').tar.gz" \
     atclone'./opencode --completions zsh >_opencode' atpull'%atclone' \
-    atload"alias oc='opencode'" \
     lbin'!opencode' completions \
   anomalyco/opencode \
     atclone'
@@ -151,7 +145,6 @@ zinit wait'2' lucid as'null' from'gh-r' id-as for \
     lbin'!lf' lman'lf.1' completions \
   gokcehan/lf \
     atclone'lazygit completion zsh >_lazygit' atpull'%atclone' \
-    atload"alias lg='lazygit'" \
     lbin'!lazygit' completions \
   jesseduffield/lazygit \
     bpick"*$(uname -s)*$(uname -m)*.tar.gz" extract'!' \
@@ -163,7 +156,8 @@ zinit wait'2' lucid as'null' from'gh-r' id-as for \
     atpull'./ya pkg upgrade' \
     lbin'!ya{,zi}' completions \
   sxyazi/yazi \
-    if'! (( $+commands[uv] ))' extract'!' \
+    if'! (( $+commands[uv] ))' \
+    extract'!' \
     atclone'./uv generate-shell-completion zsh >_uv' atpull'%atclone' \
     lbin'!uv*' completions \
   @astral-sh/uv
@@ -189,36 +183,18 @@ zinit wait'3a' lucid for \
   OMZP::git \
   OMZP::kitty
 zinit wait'3b' lucid for \
-    if"[[ $(uname) == 'Darwin' ]]" atload"
-      alias cattysh='caffeinate -ims kitty +kitten ssh'
-      alias tar='COPYFILE_DISABLE=1 tar'
-    " \
-  @zdharma-continuum/null \
     if'(( $+commands[eza] ))' \
-      atinit"zstyle ':omz:plugins:eza' 'dirs-first' yes" atload"
-      alias l='eza --color=always --group-directories-first -l --classify'
-      alias lr='eza --color=always --group-directories-first --tree -L 2 --icons'
-      alias lt='eza --color=always --group-directories-first -l -smodified'
-      alias lrt='eza --color=always --group-directories-first --tree -l'
-    " \
+    atinit"zstyle ':omz:plugins:eza' 'dirs-first' yes" \
+    atload'source ${ZDOTDIR}/*.eza.sh' \
   OMZP::eza \
     if'(( $+commands[jq] ))' \
     atload"alias -g J='| jq'" \
   @zdharma-continuum/null \
-    has'nvim' atload"
-      export EDITOR='nvim -u \${HOME}/.vim/init.lua'
-      alias vi=\"\${EDITOR}\"
-    " \
+    has'squeue' \
+    atload'source ${ZDOTDIR}/*.squeue.sh' \
   @zdharma-continuum/null \
-    has'squeue' atload"
-      alias qstat='squeue --format=\"%i;%j;%T;%M;%P;%.3D;%R\" --me | column -s=\";\" -t'
-      alias qyaml='squeue --format=\"%i;%j;%T;%M;%S;%P;%D;%R\" --me | yq -p=csv --csv-separator=\";\" -o=yaml'
-      alias qdel='scancel'
-      alias qsub='sbatch'
-    " \
-  @zdharma-continuum/null \
-    has'yq' from'gh-r' bpick'*man_page_only*' \
-    as'null' extract'!' \
+    has'yq' \
+    as'null' from'gh-r' bpick'*man_page_only*' extract'!' \
     atload"alias -g Y='| yq'" \
     lman'yq.1' id-as'yq/man' \
   mikefarah/yq
