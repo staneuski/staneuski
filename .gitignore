@@ -17,6 +17,7 @@
 !*.toml
 
 #: Project folders
+!/.agents/**
 !/atuin/**
 !/bat/**
 !/git/**
@@ -36,13 +37,15 @@
 
 #: Project files
 !/apt.yaml
+!/.claude/skills
 !/.bash_logout
 !/.bash_profile
-!/.stow-local-ignore
-!/.zshenv
 !/Brewfile
+!/.kiro/skills
 !/requirements.txt
+!/.stow-local-ignore
 !/starship.toml
+!/.zshenv
 
 #: Enforced folders
 Code/**
