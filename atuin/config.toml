@@ -99,5 +99,5 @@ records = true
 enabled = true
 autostart = true
 
-[ai]
+[threads]
 enabled = true
