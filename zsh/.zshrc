@@ -92,7 +92,7 @@ zinit wait'1b' lucid as'null' id-as for \
     from'gh-r' extract'!' \
     lbin'!fd' lman'fd.1' completions \
   @sharkdp/fd \
-    if'(( $+commands[fzf] ))' \
+    has'fzf' \
     atclone'fzf --zsh >init.zsh' atpull'%atclone' \
     atload"
       bindkey '^[r' fzf-history-widget
@@ -103,7 +103,7 @@ zinit wait'1b' lucid as'null' id-as for \
     atclone'./rclone completion zsh _rclone' atpull'%atclone' \
     lbin'!rclone' lman'rclone.1' completions \
   rclone/rclone \
-    if'(( $+commands[rg] ))' \
+    has'rg' \
     atload"alias -g RG='| rg'" \
   @zdharma-continuum/null \
     from'gh-r' \
@@ -183,14 +183,16 @@ zinit wait'3a' lucid for \
   OMZP::git \
   OMZP::kitty
 zinit wait'3b' lucid for \
-    if'(( $+commands[eza] ))' \
+    has'eza' \
     atinit"zstyle ':omz:plugins:eza' 'dirs-first' yes" \
     atload'source ${ZDOTDIR}/*.eza.sh' \
   OMZP::eza \
-    if'(( $+commands[jq] ))' \
+    has'jq' \
+    from'gh' \
     atload"alias -g J='| jq'" \
   @zdharma-continuum/null \
     has'squeue' \
+    from'gh' \
     atload'source ${ZDOTDIR}/*.squeue.sh' \
   @zdharma-continuum/null \
     has'yq' \
