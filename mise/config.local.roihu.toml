@@ -1,3 +1,11 @@
+[settings]
+disable_tools = ["fzf", "jq", "rclone", "ripgrep"]
+
+[tool_alias]
+atuin = "github:atuinsh/atuin[matching=musl]"
+bat = "github:sharkdp/bat[matching=musl]"
+yazi = "github:sxyazi/yazi[matching=musl]"
+
 [env]
 BASH_COMPLETION_USER_DIR = "{{ vars.home }}/.local/share/{{ arch(x64='x86_64', arm64='aarch64') }}/bash-completion"
 ZPFX = "{{ vars.home }}/.local/{{ arch(x64='x86_64', arm64='aarch64') }}"

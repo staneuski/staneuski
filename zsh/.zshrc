@@ -26,9 +26,6 @@ zinit lucid light-mode id-as for \
   zdharma-continuum/zinit-annex-linkman
 #: }}}
 
-#: Functions {{{
-#: }}}
-
 #: Intergrations {{{
 #: History settings
 setopt appendhistory
@@ -67,7 +64,7 @@ zinit lucid light-mode as'null' for \
     atclone'starship init zsh >init.zsh' atpull'%atclone' \
     src'init.zsh' id-as'starship' \
   @zdharma-continuum/null
-zinit wait'1a' lucid light-mode as'null' for \
+zinit wait'1a' lucid light-mode for \
     has'zoxide' is-snippet \
     atclone'zoxide init --cmd=cd zsh >init.zsh' atpull'%atclone' \
     src'init.zsh' id-as'zoxide' \

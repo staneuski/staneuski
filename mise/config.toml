@@ -69,6 +69,8 @@ ln -sfn "${MISE_TOOL_INSTALL_PATH}"/*/autocomplete "${MISE_TOOL_INSTALL_PATH}/co
 
 mkdir -p "${MISE_TOOL_INSTALL_PATH}/man/man1"
 ln -sfn "${MISE_TOOL_INSTALL_PATH}"/*/*.1 "${MISE_TOOL_INSTALL_PATH}/man/man1/"
+
+bat cache --build
 '''
 
 [tools.claude]
