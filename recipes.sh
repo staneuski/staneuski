@@ -117,27 +117,6 @@ mkdir -p "${PREFIX}/"{bin,etc/profile.d,include,lib{,64},opt,share/{applications
   stow --dir=$(dirname "${DST}") --target="${PREFIX}" --restow "${PKG}"
 )
 
-#: helix
-(
-  set -euo pipefail
-  VER=25.07.1
-  PKG=helix
-  PLATFORM=$(uname -s | tr '[:upper:]' '[:lower:]')
-  ARCH=$(uname -m)
-  DST="${STOW_PKGS}/${PKG}"
-
-  mkdir -p "${DST}/"{bin,share/{bash-completion/completions,zsh/site-functions}}/
-  curl -sL "https://github.com/${PKG}-editor/${PKG}/releases/latest/download/${PKG}-${VER}-${ARCH}-${PLATFORM}.tar.xz" |
-    tar -C "${DST}" --strip-components 1 -xJ
-
-  ln -sf "../hx" "${DST}/bin/hx"
-  mv -f "${DST}/contrib/completion/hx.bash" "${DST}/share/bash-completion/completions/"
-  mv -f "${DST}/contrib/completion/hx.zsh" "${DST}/share/zsh/site-functions/_hx"
-
-  printf '^(?!/(bin|share)($|/)).*\n' >"${DST}/.stow-local-ignore"
-  stow --dir=$(dirname "${DST}") --target="${PREFIX}" --restow "${PKG}"
-)
-
 #: NerdFonts
 (
   set -euo pipefail
@@ -173,17 +152,6 @@ mkdir -p "${PREFIX}/"{bin,etc/profile.d,include,lib{,64},opt,share/{applications
 
   stow --dir=$(dirname "${DST}") --target="${PREFIX}" --restow "${PKG}"
   rm -rf "${SRC}"
-)
-
-#: nvm
-(
-  set -euo pipefail
-  VER=0.40.6
-  NVM_DIR=${NVM_DIR:-${PREFIX}/opt/nvm}
-
-  mkdir -p "${NVM_DIR}"
-  curl -so- "https://raw.githubusercontent.com/nvm-sh/nvm/v${VER}/install.sh" |
-    PROFILE=/dev/null NVM_DIR="${NVM_DIR}" bash
 )
 
 #: paraview

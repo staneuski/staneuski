@@ -114,15 +114,6 @@ mkdir -p "${MISE_TOOL_INSTALL_PATH}/man/man1"
 fzf --man >"${MISE_TOOL_INSTALL_PATH}/man/man1/fzf.1"
 '''
 
-[tools.jq]
-version = "latest"
-os = ["linux", "macos"]
-postinstall = '''
-mkdir -p "${MISE_TOOL_INSTALL_PATH}/man/man1"
-curl -fsSL "https://github.com/jqlang/jq/releases/download/jq-${MISE_TOOL_VERSION}/jq-${MISE_TOOL_VERSION}.tar.gz" |
-  tar -xzOf - "jq-${MISE_TOOL_VERSION}/jq.1.prebuilt" >"${MISE_TOOL_INSTALL_PATH}/man/man1/jq.1"
-'''
-
 [tools.neovim]
 version = "latest"
 os = ["linux", "macos"]

@@ -1,5 +1,5 @@
 [settings]
-disable_tools = ["fzf", "jq", "rclone", "ripgrep"]
+disable_tools = ["fzf", "rclone", "ripgrep"]
 
 [tool_alias]
 atuin = "github:atuinsh/atuin[matching=musl]"

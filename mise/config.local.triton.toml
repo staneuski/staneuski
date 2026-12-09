@@ -1,5 +1,5 @@
 [settings]
-disable_tools = ["jq", "rclone"]
+disable_tools = ["rclone"]
 
 [tool_alias]
 atuin = "github:atuinsh/atuin[matching=musl]"
