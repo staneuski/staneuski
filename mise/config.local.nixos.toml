@@ -1,0 +1,20 @@
+[settings]
+disable_tools = [
+    # nix/modules/common/default.nix
+    "atuin",
+    "bat",
+    "eza",
+    "fd",
+    "fzf",
+    "jq",
+    "neovim",
+    "lazygit",
+    "lf",
+    "rclone",
+    "ripgrep",
+    "starship",
+    "uv",
+    "yazi",
+    "yq",
+    "zoxide",
+]

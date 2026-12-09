@@ -1,6 +1,4 @@
 export PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;36m\]\W\[\033[00m\]❯ '
-[ -z ${BASH_COMPLETION_USER_DIR+x} ] &&
-    export BASH_COMPLETION_USER_DIR="${XDG_DATA_HOME:-${HOME}/.local/share}/bash-completion"
 
 #: ohmyzsh/plugins/common-aliases#ls-command
 alias l='ls -lFh'

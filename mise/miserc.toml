@@ -1,2 +1,2 @@
-auto_env = true # default from 2027.6.0
+auto_env = true   # default from 2027.6.0
 env_conf_d = true # default from 2027.8.10

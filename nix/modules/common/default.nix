@@ -95,27 +95,36 @@
       environment.systemPackages = with pkgs; [
         #: Common, CLI
         age
-        bat
-        coreutils
-        diffutils
-        findutils
-        fzf
         git
         git-lfs
         gnupg
-        gnused
         htop
-        jq
         nixfmt-tree
-        python314
-        ripgrep
         sops
-        # uutils-coreutils-noprefix
-        # uutils-diffutils
-        # uutils-findutils
-        # uutils-sed
-        uv
+        stow
+        coreutils # uutils-coreutils-noprefix
+        diffutils # uutils-diffutils
+        findutils # uutils-findutils
+        gnused # uutils-sed
         zsh
+
+        # mise tools
+        atuin
+        bat
+        eza
+        fd
+        fzf
+        jq
+        neovim
+        lazygit
+        lf
+        rclone
+        ripgrep
+        starship
+        uv
+        yazi
+        yq
+        zoxide
       ];
 
       fonts.packages = with pkgs; [

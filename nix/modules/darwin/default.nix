@@ -17,10 +17,6 @@
           vscode
           zotero
 
-          #: Darwin, CLI
-          atuin
-          eza
-
           #: Darwin, GUI
           ice-bar
           maccy

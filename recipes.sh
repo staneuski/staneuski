@@ -30,93 +30,6 @@ mkdir -p "${PREFIX}/"{bin,etc/profile.d,include,lib{,64},opt,share/{applications
   rm -rf "${SRC}"
 )
 
-#: atuin
-(
-  set -euo pipefail
-  PKG=atuin
-  PLATFORM="unknown-$(uname -s | tr '[:upper:]' '[:lower:]')-musl" # "unknown-${OSTYPE}"
-  ARCH=$(uname -m)
-  DST="${STOW_PKGS}/${PKG}"
-
-  mkdir -p "${DST}/"{bin,etc/profile.d,share/{bash-completion/completions,zsh/site-functions}}/
-  curl -sL "https://github.com/atuinsh/${PKG}/releases/latest/download/${PKG}-${ARCH}-${PLATFORM}.tar.gz" |
-    tar -C "${DST}/bin/" --strip-components=1 -xz --wildcards "*${PKG}"
-
-  "${DST}/bin/${PKG}" gen-completions --shell bash >"${DST}/share/bash-completion/completions/${PKG}.bash"
-  "${DST}/bin/${PKG}" gen-completions --shell zsh >"${DST}/share/zsh/site-functions/_${PKG}"
-  "${DST}/bin/${PKG}" init bash >"${DST}/etc/profile.d/1c.${PKG}.bash"
-  "${DST}/bin/${PKG}" init zsh >"${DST}/etc/profile.d/1c.${PKG}.zsh"
-  chmod +x "${DST}/"{etc/profile.d,share/{bash-completion/completions,zsh/site-functions}}/*"${PKG}"*
-
-  stow --dir=$(dirname "${DST}") --target="${PREFIX}" --restow "${PKG}"
-)
-
-#: bat
-(
-  set -euo pipefail
-  VER=0.26.1
-  PKG=bat
-  ARCH=$(uname -m)
-  PLATFORM="unknown-${OSTYPE}"
-  DST="${STOW_PKGS}/${PKG}"
-
-  mkdir -p "${DST}/"{bin,share/{bash-completion/completions,zsh/site-functions,man/man1}}/
-  curl -sL "https://github.com/sharkdp/${PKG}/releases/download/v${VER}/${PKG}-v${VER}-${ARCH}-${PLATFORM}.tar.gz" |
-    tar -C "${DST}/" --strip-components=1 -xz --wildcards-match-slash "*/${PKG}*"
-
-  mv -f "${DST}/${PKG}" "${DST}/bin/${PKG}"
-  mv -f "${DST}/autocomplete/"*.bash "${DST}/share/bash-completion/completions/"
-  mv -f "${DST}/autocomplete/${PKG}.zsh" "${DST}/share/zsh/site-functions/_${PKG}"
-  mv -f "${DST}/"*.1 "${DST}/share/man/man1/"
-  rm -rf "${DST}/autocomplete/"
-
-  stow --dir=$(dirname "${DST}") --target="${PREFIX}" --restow "${PKG}"
-  "${PKG}" cache --build
-)
-
-#: entr
-(
-  set -euo pipefail
-  VER=5.8
-  PKG=entr
-  SRC="${TMPDIR}/${USER}/${PKG}"
-  DST="${STOW_PKGS}/${PKG}"
-
-  mkdir -p "${SRC}/"
-  curl -sL "https://github.com/eradman/entr/archive/refs/tags/${VER}.tar.gz" |
-    tar -C "${SRC}/" --strip-components=1 -xz
-
-  cd "${SRC}"
-  ./configure
-  PREFIX="${DST}" make install
-
-  stow --dir=$(dirname "${DST}") --target="${PREFIX}" --restow "${PKG}"
-  rm -rf "${SRC}"
-)
-
-#: eza
-(
-  set -euo pipefail
-  VER=0.23.5
-  PKG=eza
-  PLATFORM="unknown-${OSTYPE}"
-  ARCH=$(uname -m)
-  DST="${STOW_PKGS}/${PKG}"
-
-  mkdir -p "${DST}/"{bin,share/{bash-completion/completions,zsh/site-functions,man/man{1,5}}}/
-  curl -sL "https://github.com/eza-community/${PKG}/releases/download/v${VER}/${PKG}_${ARCH}-${PLATFORM}.tar.gz" |
-    tar -C "${DST}/bin/" --strip-components=1 -xz
-  curl -sL "https://github.com/eza-community/${PKG}/releases/download/v${VER}/completions-${VER}.tar.gz" |
-    tar -C "${DST}/share/zsh/site-functions/" --strip-components=3 -xz --wildcards "*${PKG}"
-  curl -sL "https://github.com/eza-community/${PKG}/releases/download/v${VER}/man-${VER}.tar.gz" |
-    tar -C "${DST}/share/man/man1/" --strip-components=3 -xz
-
-  mv -f "${DST}/share/zsh/site-functions/${PKG}" "${DST}/share/bash-completion/completions/${PKG}.bash"
-  mv -f "${DST}/share/man/man1/"*.5 "${DST}/share/man/man5/"
-
-  stow --dir=$(dirname "${DST}") --target="${PREFIX}" --restow "${PKG}"
-)
-
 #: CoolProp
 (
   set -euo pipefail
@@ -170,58 +83,18 @@ mkdir -p "${PREFIX}/"{bin,etc/profile.d,include,lib{,64},opt,share/{applications
   VER=5.8
   PKG=entr
   SRC="${TMPDIR}/${USER}/${PKG}"
+  DST="${STOW_PKGS}/${PKG}"
 
-  mkdir -p "${SRC}"
+  mkdir -p "${SRC}/"
   curl -sL "https://github.com/eradman/entr/archive/refs/tags/${VER}.tar.gz" |
     tar -C "${SRC}/" --strip-components=1 -xz
 
   cd "${SRC}"
   ./configure
-  PREFIX="${STOW_PKGS}/${PKG}" make install
+  PREFIX="${DST}" make install
 
   stow --dir=$(dirname "${DST}") --target="${PREFIX}" --restow "${PKG}"
   rm -rf "${SRC}"
-)
-
-#: fd
-(
-  set -euo pipefail
-  VER=10.4.2
-  PKG=fd
-  PLATFORM="unknown-${OSTYPE}"
-  ARCH=$(uname -m)
-  DST="${STOW_PKGS}/${PKG}"
-
-  mkdir -p "${DST}/"{bin,share/{bash-completion/completions,zsh/site-functions,man/man1}}/
-  curl -sL "https://github.com/sharkdp/${PKG}/releases/download/v${VER}/${PKG}-v${VER}-${ARCH}-${PLATFORM}.tar.gz" |
-    tar -C "${DST}/" --strip-components=1 -xz --wildcards-match-slash '*/'{"${PKG}*","*${PKG}"}
-
-  mv -f "${DST}/${PKG}" "${DST}/bin/${PKG}"
-  mv -f "${DST}/autocomplete/"*.bash "${DST}/share/bash-completion/completions/"
-  mv -f "${DST}/autocomplete/_${PKG}" "${DST}/share/zsh/site-functions/"
-  mv -f "${DST}/"*.1 "${DST}/share/man/man1/"
-  rm -rf "${DST}/autocomplete/"
-
-  stow --dir=$(dirname "${DST}") --target="${PREFIX}" --restow "${PKG}"
-)
-
-#: fzf
-(
-  set -euo pipefail
-  VER=0.74.2
-  PKG=fzf
-  PLATFORM=$(uname -s | tr '[:upper:]' '[:lower:]')
-  ARCH=$(uname -m | sed 's|x86_|amd|;s|arch|rm|')
-  DST="${STOW_PKGS}/${PKG}"
-
-  mkdir -p "${DST}/"{bin,etc/profile.d}/
-  curl -sL "https://github.com/junegunn/${PKG}/releases/download/v${VER}/${PKG}-${VER}-${PLATFORM}_${ARCH}.tar.gz" |
-    tar -C "${DST}/bin/" -xz
-
-  "${DST}/bin/${PKG}" --bash >"${DST}/etc/profile.d/1b.${PKG}.bash"
-  "${DST}/bin/${PKG}" --zsh >"${DST}/etc/profile.d/1b.${PKG}.zsh"
-
-  stow --dir=$(dirname "${DST}") --target="${PREFIX}" --restow "${PKG}"
 )
 
 #: kitty
@@ -239,40 +112,8 @@ mkdir -p "${PREFIX}/"{bin,etc/profile.d,include,lib{,64},opt,share/{applications
     "${STOW_PKGS}/${PKG}/share/applications/kitty"*.desktop
   echo 'kitty.desktop' >~/.config/xdg-terminals.list
 
-  ln -sf "${STOW_PKGS}/${PKG}/bin/kitt"{en,y} "${PREFIX}/bin/"
-  ln -sf "${STOW_PKGS}/${PKG}/share/applications/"*.desktop "${PREFIX}/share/applications/"
-  # stow --dir=$(dirname "${DST}") --target="${PREFIX}" --restow "${PKG}"
-)
-
-#: lazygit
-(
-  set -euo pipefail
-  PKG=lazygit
-  VER=0.64.0
-  PLATFORM="$(uname -s | tr '[:upper:]' '[:lower:]')"
-  ARCH="$(uname -m | sed 's|arch|rm|')"
-  DST="${STOW_PKGS}/${PKG}"
-
-  mkdir -p "${DST}/bin"
-  curl -sL "https://github.com/jesseduffield/${PKG}/releases/download/v${VER}/${PKG}_${VER}_${PLATFORM}_${ARCH}.tar.gz" |
-    tar -C "${DST}/bin" -xz --wildcards "${PKG}"
-
-  stow --dir=$(dirname "${DST}") --target="${PREFIX}" --restow "${PKG}"
-)
-
-#: lf
-(
-  PKG=lf
-  PLATFORM=$(uname -s | tr '[:upper:]' '[:lower:]')
-  ARCH=$(uname -m | sed 's|x86_|amd|;s|arch|rm|')
-  DST="${STOW_PKGS}/${PKG}"
-
-  mkdir -p "${DST}/bin"
-  curl -sL "https://github.com/gokcehan/lf/releases/latest/download/${PKG}-${PLATFORM}-${ARCH}.tar.gz" |
-    tar -C "${DST}/bin" -xz
-  curl -sLO 'https://github.com/gokcehan/lf/raw/refs/heads/master/lf.1' \
-    --output-dir "${DST}/man/man1" --create-dirs
-
+  # ln -sf "${STOW_PKGS}/${PKG}/bin/kitt"{en,y} "${PREFIX}/bin/"
+  # ln -sf "${STOW_PKGS}/${PKG}/share/applications/"*.desktop "${PREFIX}/share/applications/"
   stow --dir=$(dirname "${DST}") --target="${PREFIX}" --restow "${PKG}"
 )
 
@@ -294,21 +135,6 @@ mkdir -p "${PREFIX}/"{bin,etc/profile.d,include,lib{,64},opt,share/{applications
   mv -f "${DST}/contrib/completion/hx.zsh" "${DST}/share/zsh/site-functions/_hx"
 
   printf '^(?!/(bin|share)($|/)).*\n' >"${DST}/.stow-local-ignore"
-  stow --dir=$(dirname "${DST}") --target="${PREFIX}" --restow "${PKG}"
-)
-
-#: nvim
-(
-  set -euo pipefail
-  PKG=nvim
-  PLATFORM=$(uname -s | tr '[:upper:]' '[:lower:]')
-  ARCH=$(uname -m | sed 's|arch|rm|')
-  DST="${STOW_PKGS}/${PKG}"
-
-  mkdir -p "${DST}/"
-  curl -sL "https://github.com/neovim/neovim/releases/latest/download/${PKG}-${PLATFORM}-${ARCH}.tar.gz" |
-    tar -C "${DST}/" --strip-components=1 -xz
-
   stow --dir=$(dirname "${DST}") --target="${PREFIX}" --restow "${PKG}"
 )
 
@@ -409,29 +235,6 @@ mkdir -p "${PREFIX}/"{bin,etc/profile.d,include,lib{,64},opt,share/{applications
   rm -rf "${SRC}"
 )
 
-#: ripgrep
-(
-  set -euo pipefail
-  VER=15.2.0
-  PKG=ripgrep
-  PLATFORM="unknown-$(uname -s | tr '[:upper:]' '[:lower:]')-musl"
-  ARCH=$(uname -m)
-  DST="${STOW_PKGS}/${PKG}"
-
-  mkdir -p "${DST}/"{bin,share/{bash-completion/completions,zsh/site-functions},man/man1}}/
-  curl -sL "https://github.com/BurntSushi/${PKG}/releases/download/${VER}/${PKG}-${VER}-${ARCH}-${PLATFORM}.tar.gz" |
-    tar -C "${DST}/" --strip-components=1 -xz --wildcards-match-slash "*/*rg*"
-
-  mv -f "${DST}/rg" "${DST}/bin/"
-  mv -f "${DST}/complete/"*.bash "${DST}/share/bash-completion/completions/"
-  mv -f "${DST}/complete/_rg" "${DST}/share/zsh/site-functions/"
-  mv -f "${DST}/doc/"*.1 "${DST}/share/man/man1/"
-  rm -rf "${DST}/"{doc,complete}/
-  chmod +x "${DST}/share/"{bash-completion,zsh}/completions/*"${PKG}"*
-
-  stow --dir=$(dirname "${DST}") --target="${PREFIX}" --restow "${PKG}"
-)
-
 #: spack
 (
   set -euo pipefail
@@ -444,25 +247,6 @@ mkdir -p "${PREFIX}/"{bin,etc/profile.d,include,lib{,64},opt,share/{applications
   source "${SPACK_ROOT}/share/spack/setup-env.sh"
   # module load triton/2025.1-gcc gcc/13.3.0 openmpi/5.0.3 patch/2.7.6 flex/2.6.4
   spack compiler find
-)
-
-#: starship
-(
-  set -euo pipefail
-  PKG=starship
-  DST="${STOW_PKGS}/${PKG}"
-
-  mkdir -p "${DST}/"{bin,etc/profile.d,share/{bash-completion/completions,zsh/site-functions}}/
-  curl -sS https://starship.rs/install.sh |
-    sh -s -- -y --bin-dir "${DST}/bin/"
-
-  "${DST}/bin/${PKG}" completions bash >"${DST}/share/bash-completion/completions/${PKG}.bash"
-  "${DST}/bin/${PKG}" completions zsh >"${DST}/share/zsh/site-functions/_${PKG}"
-  "${DST}/bin/${PKG}" init bash --print-full-init >"${DST}/share/profile.d/0a.${PKG}.bash"
-  "${DST}/bin/${PKG}" init zsh >"${DST}/share/profile.d/0a.${PKG}.zsh"
-  chmod +x "${DST}/"{bin,etc/profile.d,share/{bash-completion/completions,zsh/site-functions}}/*"${PKG}"*
-
-  stow --dir=$(dirname "${DST}") --target="${PREFIX}" --restow "${PKG}"
 )
 
 #: vscode
@@ -488,23 +272,6 @@ mkdir -p "${PREFIX}/"{bin,etc/profile.d,include,lib{,64},opt,share/{applications
   " "${DST}/share/applications/${PKG}.desktop"
 
   printf '^(?!/(bin|share)($|/)).*\n' >"${DST}/.stow-local-ignore"
-  stow --dir=$(dirname "${DST}") --target="${PREFIX}" --restow "${PKG}"
-)
-
-#: yq
-(
-  PKG=yq
-  PLATFORM=$(uname -s | tr '[:upper:]' '[:lower:]')
-  ARCH=$(uname -m | sed 's|x86_|amd|;s|arch|rm|')
-  DST="${STOW_PKGS}/${PKG}"
-
-  mkdir -p "${DST}/"{bin,share/man/man1}/
-  curl -sL "https://github.com/mikefarah/${PKG}/releases/latest/download/${PKG}_${PLATFORM}_${ARCH}.tar.gz" |
-    tar -C "${DST}" -xz --wildcards "*${PKG}*"
-
-  mv -f "${DST}/${PKG}_${PLATFORM}_${ARCH}" "${DST}/bin/${PKG}"
-  mv -f "${DST}/"*.1 "${DST}/share/man/man1/"
-
   stow --dir=$(dirname "${DST}") --target="${PREFIX}" --restow "${PKG}"
 )
 

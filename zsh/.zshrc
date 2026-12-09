@@ -14,23 +14,19 @@ if [ ! -d "${ZINIT_HOME}" ]; then
 fi
 source "${ZINIT_HOME}/zinit.zsh"
 
-zinit lucid id-as for \
+# Own completion dump: /etc/zshrc (NixOS) runs compinit on ${ZDOTDIR}/.zcompdump with
+# a different fpath, and sharing that file makes both rebuild it on every start
+ZINIT[ZCOMPDUMP_PATH]="${XDG_CACHE_HOME:-${HOME}/.cache}/zsh/zcompdump"
+[[ -d "${ZINIT[ZCOMPDUMP_PATH]:h}" ]] ||
+  mkdir -p "${ZINIT[ZCOMPDUMP_PATH]:h}"
+
+zinit lucid light-mode id-as for \
   zdharma-continuum/zinit-annex-bin-gem-node \
   zdharma-continuum/zinit-annex-binary-symlink \
   zdharma-continuum/zinit-annex-linkman
 #: }}}
 
 #: Functions {{{
-#: https://sheerun.net/2014/03/21/how-to-boost-your-vim-productivity/ (VII)
-function fancy-ctrl-z() {
-  if [[ $#BUFFER -eq 0 ]]; then
-    BUFFER='fg'
-    zle accept-line
-  else
-    zle push-input
-    zle clear-screen
-  fi
-}
 #: }}}
 
 #: Intergrations {{{
@@ -53,151 +49,91 @@ function zshaddhistory() {
 #: Prevent complete path deletions
 autoload -U select-word-style
 select-word-style bash
-
-#: Open buffer line in editor
-autoload -Uz edit-command-line
-zle -N edit-command-line
-bindkey '^Xe' edit-command-line
-bindkey '^X^E' edit-command-line
 #: }}}
 
 #: prompt, cd, ls {{{
-zinit lucid as'null' from'gh-r' id-as for \
-    atclone'
-      ./starship init zsh >init.zsh
-      ./starship completions zsh >_starship
-    ' atpull'%atclone' \
-    src'init.zsh' \
-    lbin'!starship' completions \
-  starship/starship
-zinit wait'1a' lucid as'null' from'gh-r' id-as for \
+zinit lucid light-mode as'null' from'gh-r' id-as for \
     bpick"*${$(uname -s):l}*$(uname -m | sed 's|86_||;s|arch|rm|').tar.xz" extract'!' \
     atclone'
       ./bin/mise activate zsh >init.zsh
       ./bin/mise completion zsh >_mise
+      ./bin/mise install
     ' atpull'%atclone' \
     src'init.zsh' \
     lbin'!bin/mise' lman'share/man/man*/*' completions \
-  jdx/mise \
-    atclone'./zoxide init --cmd=cd zsh >init.zsh' atpull'%atclone' \
-    atload'source ${ZDOTDIR}/*.zoxide.sh' \
-    src'init.zsh' \
-    mv'completions/_zoxide -> _zoxide' \
-    lbin'!zoxide' lman'man/man1/*.1' completions \
-  ajeetdsouza/zoxide
+  jdx/mise
+zinit lucid light-mode as'null' for \
+    has'starship' \
+    atclone'starship init zsh >init.zsh' atpull'%atclone' \
+    src'init.zsh' id-as'starship' \
+  @zdharma-continuum/null
+zinit wait'1a' lucid light-mode as'null' for \
+    has'zoxide' is-snippet \
+    atclone'zoxide init --cmd=cd zsh >init.zsh' atpull'%atclone' \
+    src'init.zsh' id-as'zoxide' \
+  "${ZDOTDIR}/"*".zoxide.sh"
 #: }}}
 
 #: CLIs, plugins {{{
-zinit wait'1b' lucid as'null' id-as for \
-    from'gh-r' extract'!' \
-    lbin'!fd' lman'fd.1' completions \
-  @sharkdp/fd \
+zinit wait'1b' lucid light-mode as'null' for \
     has'fzf' \
     atclone'fzf --zsh >init.zsh' atpull'%atclone' \
-    atload"
-      bindkey '^[r' fzf-history-widget
-      bindkey '^Xr' fzf-history-widget
-    " src'init.zsh' id-as'fzf' \
-  @zdharma-continuum/null \
-    from'gh-r' extract'!' \
-    atclone'./rclone completion zsh _rclone' atpull'%atclone' \
-    lbin'!rclone' lman'rclone.1' completions \
-  rclone/rclone \
-    has'rg' \
-    atload"alias -g RG='| rg'" \
-  @zdharma-continuum/null \
-    from'gh-r' \
-    mv'yq* -> yq' \
-    atclone'./yq completion zsh >_yq' atpull'%atclone' \
-    lbin'!yq' completions \
-  mikefarah/yq
+    atload'
+      bindkey "^[r" fzf-history-widget
+      bindkey "^Xr" fzf-history-widget
+    ' src'init.zsh' id-as'fzf' \
+  @zdharma-continuum/null
 
 # Load atuin after fzf to overwrite key bindings
-zinit wait'1c' lucid as'null' from'gh-r' id-as for \
-    bpick"atuin-$(uname -m)*${$(uname -s):l}*.tar.gz" extract'!' \
-    atclone'
-      ./atuin init zsh >init.zsh
-      ./atuin gen-completions --shell zsh >_atuin
-    ' atpull'%atclone' \
-    src'init.zsh' \
-    lbin'!atuin' completions \
-  atuinsh/atuin
-zinit wait'1b' lucid light-mode for \
-  zsh-users/zsh-autosuggestions \
-  zsh-users/zsh-completions \
-  zdharma-continuum/fast-syntax-highlighting \
-  MichaelAquilina/zsh-you-should-use
+zinit wait'1c' lucid light-mode as'null' for \
+    has'atuin' \
+    atclone'atuin init zsh >init.zsh' atpull'%atclone' \
+    src'init.zsh' id-as'atuin' \
+  @zdharma-continuum/null
 #: }}}
 
 #: TUIs, package managers {{{
-zinit wait'2' lucid as'null' from'gh-r' id-as for \
-    if'! (( $+commands[brew] ))' \
-    atload'source ${ZDOTDIR}/*.brew.sh' \
-  @zdharma-continuum/null \
-    ver'v2.4.3' bpick"opencode-${$(uname -s):l}-$(uname -m | sed 's|86_||;s|arch|rm|').tar.gz" \
-    atclone'./opencode --completions zsh >_opencode' atpull'%atclone' \
-    lbin'!opencode' completions \
-  anomalyco/opencode \
-    atclone'
-      curl -sLo _lf https://github.com/gokcehan/lf/raw/refs/heads/master/etc/lf.zsh
-      curl -sLO https://github.com/gokcehan/lf/raw/refs/heads/master/lf.1
-    ' atpull'%atclone' \
-    lbin'!lf' lman'lf.1' completions \
-  gokcehan/lf \
-    atclone'lazygit completion zsh >_lazygit' atpull'%atclone' \
-    lbin'!lazygit' completions \
-  jesseduffield/lazygit \
-    bpick"*$(uname -s)*$(uname -m)*.tar.gz" extract'!' \
-    lbin'!nvim' lman'share/man/man1/nvim.1' \
-    id-as'neovim' \
-  neovim/neovim \
-    if'! (( $+commands[yazi] ))' \
-    extract'!' \
-    atpull'./ya pkg upgrade' \
-    lbin'!ya{,zi}' completions \
-  sxyazi/yazi \
-    if'! (( $+commands[uv] ))' \
-    extract'!' \
-    atclone'./uv generate-shell-completion zsh >_uv' atpull'%atclone' \
-    lbin'!uv*' completions \
-  @astral-sh/uv
+zinit wait'2b' lucid light-mode as'null' for \
+  if'[ ! -z ${HOMEBREW_PREFIX+x} ] && [ -z ${HOMEBREW_CELLAR+x} ] && [ -f "${HOMEBREW_PREFIX}/bin/brew" ]' \
+    atclone'${HOMEBREW_PREFIX}/bin/brew shellenv >init.zsh' atpull'%atclone' \
+    src'init.zsh' id-as'homebrew' \
+  @zdharma-continuum/null
 #: }}}
 
 #: aliases, completions, docs, key-bindings {{{
-#: Completions
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
-# Load completions
-autoload -Uz compinit && compinit
-zinit cdreplay -q
-
-#: Key-bindings
-bindkey -e
-bindkey '^[[3~' delete-char # https://superuser.com/a/1078653
-bindkey '^[w' kill-region
-zle -N fancy-ctrl-z
-bindkey '^Z' fancy-ctrl-z
+zinit wait'2a' lucid light-mode for \
+    blockf atpull'zinit creinstall -q .' \
+  zsh-users/zsh-completions \
+    atload'_zsh_autosuggest_start' \
+  zsh-users/zsh-autosuggestions
 
 zinit wait'3a' lucid for \
-  OMZP::common-aliases \
-  OMZP::command-not-found \
-  OMZP::git \
-  OMZP::kitty
-zinit wait'3b' lucid for \
+    is-snippet id-as'bindkey' \
+  "${ZDOTDIR}/"*".bindkey.sh"
+zinit wait'3b' lucid light-mode for \
     has'eza' \
-    atinit"zstyle ':omz:plugins:eza' 'dirs-first' yes" \
-    atload'source ${ZDOTDIR}/*.eza.sh' \
+    atinit'zstyle ":omz:plugins:eza" "dirs-first" yes' \
   OMZP::eza \
-    has'jq' \
-    from'gh' \
+    has'eza' \
+    is-snippet id-as'eza' \
+  "${ZDOTDIR}/"*".eza.sh" \
+    atinit'zicompinit; zicdreplay' \
+  zdharma-continuum/fast-syntax-highlighting \
+  OMZP::git \
+    has'kitty' \
+  OMZP::kitty \
+    has'jq' as'null' \
     atload"alias -g J='| jq'" \
   @zdharma-continuum/null \
-    has'squeue' \
-    from'gh' \
-    atload'source ${ZDOTDIR}/*.squeue.sh' \
+    has'rg' as'null' \
+    atload"alias -g RG='| rg'" \
   @zdharma-continuum/null \
-    has'yq' \
-    as'null' from'gh-r' bpick'*man_page_only*' extract'!' \
+    has'squeue' \
+    is-snippet id-as'slurm' \
+  "${ZDOTDIR}/"*".squeue.sh" \
+    has'yq' as'null' \
     atload"alias -g Y='| yq'" \
-    lman'yq.1' id-as'yq/man' \
-  mikefarah/yq
+  @zdharma-continuum/null \
+  MichaelAquilina/zsh-you-should-use
 #: }}}
