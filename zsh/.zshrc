@@ -109,6 +109,8 @@ zinit wait'3a' lucid for \
     is-snippet id-as'bindkey' \
   "${ZDOTDIR}/"*".bindkey.sh"
 zinit wait'3b' lucid light-mode for \
+    is-snippet id-as'autoload' \
+  "${ZDOTDIR}/"*".autoload.sh" \
   OMZP::common-aliases \
   OMZP::command-not-found \
     has'eza' \
