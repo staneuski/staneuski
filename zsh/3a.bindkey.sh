@@ -10,7 +10,7 @@ bindkey '^[[3~' delete-char # https://superuser.com/a/1078653
 bindkey '^[w' kill-region
 
 #: https://sheerun.net/2014/03/21/how-to-boost-your-vim-productivity/ (VII)
-function __fancy-ctrl-z() {
+function fancy-ctrl-z() {
   if [[ $#BUFFER -eq 0 ]]; then
     BUFFER='fg'
     zle accept-line
@@ -19,5 +19,5 @@ function __fancy-ctrl-z() {
     zle clear-screen
   fi
 }
-zle -N __fancy-ctrl-z
-bindkey '^Z' __fancy-ctrl-z
+zle -N fancy-ctrl-z
+bindkey '^Z' fancy-ctrl-z
