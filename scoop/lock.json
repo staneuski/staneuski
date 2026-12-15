@@ -3,19 +3,19 @@
         {
             "Name": "main",
             "Source": "https://github.com/ScoopInstaller/Main",
-            "Updated": "2026-11-15T18:22:42+02:00",
-            "Manifests": 1714
+            "Updated": "2026-12-15T06:30:57+02:00",
+            "Manifests": 1756
         },
         {
             "Name": "extras",
             "Source": "https://github.com/ScoopInstaller/Extras",
-            "Updated": "2026-11-15T18:23:36+02:00",
-            "Manifests": 2468
+            "Updated": "2026-12-15T06:31:32+02:00",
+            "Manifests": 2483
         },
         {
             "Name": "nerd-fonts",
             "Source": "https://github.com/matthewjberger/scoop-nerd-fonts",
-            "Updated": "2026-11-10T22:21:53+02:00",
+            "Updated": "2026-11-27T01:37:52+02:00",
             "Manifests": 367
         }
     ],
@@ -29,16 +29,16 @@
         },
         {
             "Name": "anki",
-            "Version": "26.09.4",
+            "Version": "26.11",
             "Source": "extras",
-            "Updated": "2026-11-12T18:29:27.3203147+02:00",
+            "Updated": "2026-12-10T16:27:26.9223921+02:00",
             "Info": ""
         },
         {
             "Name": "anydesk",
-            "Version": "9.8.3",
+            "Version": "9.8.5",
             "Source": "extras",
-            "Updated": "2026-10-29T16:14:50.4224521+02:00",
+            "Updated": "2026-12-07T00:10:37.9578957+02:00",
             "Info": ""
         },
         {
@@ -50,16 +50,16 @@
         },
         {
             "Name": "atuin",
-            "Version": "18.24.6",
+            "Version": "18.28.0",
             "Source": "main",
-            "Updated": "2026-11-12T18:46:19.8176771+02:00",
+            "Updated": "2026-12-12T16:53:07.8450266+02:00",
             "Info": ""
         },
         {
             "Name": "bat",
-            "Version": "0.26.1",
+            "Version": "0.27.0",
             "Source": "main",
-            "Updated": "2026-01-26T23:21:42.6301525+02:00",
+            "Updated": "2026-11-28T13:44:25.2404101+02:00",
             "Info": ""
         },
         {
@@ -78,37 +78,37 @@
         },
         {
             "Name": "claude-code",
-            "Version": "2.1.325",
+            "Version": "2.1.347",
             "Source": "main",
-            "Updated": "2026-11-15T19:19:00.7871653+02:00",
+            "Updated": "2026-12-15T09:06:54.5065366+02:00",
             "Info": ""
         },
         {
             "Name": "cmake",
-            "Version": "4.5.0",
+            "Version": "4.5.1",
             "Source": "main",
-            "Updated": "2026-11-15T19:21:27.6264167+02:00",
+            "Updated": "2026-11-20T15:32:16.3005622+02:00",
             "Info": ""
         },
         {
             "Name": "conan",
-            "Version": "2.34.0",
+            "Version": "2.35.0",
             "Source": "main",
-            "Updated": "2026-10-29T16:16:51.189916+02:00",
+            "Updated": "2026-12-02T09:42:20.2493998+02:00",
             "Info": ""
         },
         {
             "Name": "copilot-cli",
-            "Version": "1.0.112",
+            "Version": "1.0.126",
             "Source": "main",
-            "Updated": "2026-11-15T19:22:03.7762879+02:00",
+            "Updated": "2026-12-15T09:07:24.252712+02:00",
             "Info": ""
         },
         {
             "Name": "curl",
-            "Version": "8.23.0_9",
+            "Version": "8.24.0_1",
             "Source": "main",
-            "Updated": "2026-11-12T16:59:27.2239528+02:00",
+            "Updated": "2026-12-10T16:29:19.7359269+02:00",
             "Info": ""
         },
         {
@@ -120,9 +120,9 @@
         },
         {
             "Name": "doublecmd",
-            "Version": "1.2.11",
+            "Version": "1.2.12",
             "Source": "extras",
-            "Updated": "2026-11-12T17:00:12.0195793+02:00",
+            "Updated": "2026-12-12T16:55:14.2673171+02:00",
             "Info": "32bit"
         },
         {
@@ -141,16 +141,16 @@
         },
         {
             "Name": "fzf",
-            "Version": "0.75.0",
+            "Version": "0.76.0",
             "Source": "main",
-            "Updated": "2026-11-12T17:00:21.2526954+02:00",
+            "Updated": "2026-12-15T09:07:28.3161896+02:00",
             "Info": ""
         },
         {
             "Name": "git",
-            "Version": "2.56.1",
+            "Version": "2.56.1.2",
             "Source": "main",
-            "Updated": "2026-11-12T17:01:42.5000153+02:00",
+            "Updated": "2026-12-07T00:16:30.8907277+02:00",
             "Info": ""
         },
         {
@@ -197,9 +197,9 @@
         },
         {
             "Name": "lazygit",
-            "Version": "0.66.3",
+            "Version": "0.68.0",
             "Source": "extras",
-            "Updated": "2026-11-12T17:02:00.2863794+02:00",
+            "Updated": "2026-12-14T09:27:48.382203+02:00",
             "Info": ""
         },
         {
@@ -232,16 +232,16 @@
         },
         {
             "Name": "mise",
-            "Version": "2026.11.8",
+            "Version": "2026.12.8",
             "Source": "main",
-            "Updated": "2026-11-15T19:22:51.7099542+02:00",
+            "Updated": "2026-12-15T09:07:52.7128995+02:00",
             "Info": ""
         },
         {
             "Name": "neovim",
-            "Version": "0.12.6",
+            "Version": "0.13.0",
             "Source": "main",
-            "Updated": "2026-10-13T10:45:27.9205166+03:00",
+            "Updated": "2026-12-10T16:30:17.0773092+02:00",
             "Info": ""
         },
         {
@@ -253,72 +253,79 @@
         },
         {
             "Name": "nodejs",
-            "Version": "26.13.1",
+            "Version": "26.15.0",
             "Source": "main",
-            "Updated": "2026-11-12T17:02:45.4025175+02:00",
+            "Updated": "2026-12-10T16:30:39.664833+02:00",
+            "Info": ""
+        },
+        {
+            "Name": "opencode",
+            "Version": "2.5.1",
+            "Source": "main",
+            "Updated": "2026-12-12T16:56:28.7207281+02:00",
             "Info": ""
         },
         {
             "Name": "paraview",
-            "Version": "6.1.1",
+            "Version": "6.0.1",
             "Source": "extras",
-            "Updated": "2026-08-12T15:22:00.5699811+03:00",
+            "Updated": "2026-08-25T13:48:11.921551+03:00",
             "Info": "Held package"
         },
         {
             "Name": "PowerToys",
-            "Version": "0.102.3101.0",
+            "Version": "0.102.3290.0",
             "Source": "extras",
-            "Updated": "2026-11-12T18:48:45.3213875+02:00",
+            "Updated": "2026-12-02T09:47:56.5796693+02:00",
             "Info": ""
         },
         {
             "Name": "pwsh",
-            "Version": "7.7.0",
+            "Version": "7.7.1",
             "Source": "main",
-            "Updated": "2026-11-12T18:45:38.5461706+02:00",
+            "Updated": "2026-12-15T09:08:17.467485+02:00",
             "Info": ""
         },
         {
             "Name": "rclone",
-            "Version": "1.76.0",
+            "Version": "1.76.1",
             "Source": "main",
-            "Updated": "2026-11-12T17:02:53.7425023+02:00",
+            "Updated": "2026-12-10T16:31:00.3354163+02:00",
             "Info": ""
         },
         {
             "Name": "ripgrep",
-            "Version": "15.2.0",
+            "Version": "16.0.0",
             "Source": "main",
-            "Updated": "2026-07-16T14:14:18.7060454+03:00",
+            "Updated": "2026-11-24T16:15:39.3037325+02:00",
             "Info": ""
         },
         {
             "Name": "starship",
-            "Version": "1.27.0",
+            "Version": "1.28.0",
             "Source": "main",
-            "Updated": "2026-10-25T19:20:58.4647681+02:00",
+            "Updated": "2026-12-07T00:18:27.6517565+02:00",
             "Info": ""
         },
         {
             "Name": "syncthing",
-            "Version": "2.1.7",
+            "Version": "2.2.0",
             "Source": "main",
-            "Updated": "2026-10-25T19:01:48.1134563+02:00",
+            "Updated": "2026-12-15T09:08:23.4751696+02:00",
             "Info": ""
         },
         {
             "Name": "uutils-coreutils",
-            "Version": "0.12.0",
+            "Version": "0.13.0",
             "Source": "main",
-            "Updated": "2026-09-21T10:17:14.4038185+03:00",
+            "Updated": "2026-11-20T15:33:39.3602459+02:00",
             "Info": ""
         },
         {
             "Name": "uv",
-            "Version": "0.13.8",
+            "Version": "0.13.15",
             "Source": "main",
-            "Updated": "2026-11-15T19:23:15.6845952+02:00",
+            "Updated": "2026-12-12T16:56:43.155282+02:00",
             "Info": ""
         },
         {
@@ -344,16 +351,16 @@
         },
         {
             "Name": "vscode",
-            "Version": "1.146.0",
+            "Version": "1.150.0",
             "Source": "extras",
-            "Updated": "2026-11-12T17:07:38.0275073+02:00",
+            "Updated": "2026-12-10T16:32:19.7090772+02:00",
             "Info": ""
         },
         {
             "Name": "xz",
-            "Version": "5.8.4",
+            "Version": "5.8.5",
             "Source": "main",
-            "Updated": "2026-09-24T08:21:08.4909882+03:00",
+            "Updated": "2026-12-07T00:21:03.0772177+02:00",
             "Info": ""
         },
         {
@@ -365,23 +372,23 @@
         },
         {
             "Name": "yq",
-            "Version": "4.54.3",
+            "Version": "4.55.1",
             "Source": "main",
-            "Updated": "2026-11-12T17:07:43.1087021+02:00",
+            "Updated": "2026-12-14T09:27:57.1925858+02:00",
             "Info": ""
         },
         {
             "Name": "zotero",
-            "Version": "10.0.8",
+            "Version": "10.0.10",
             "Source": "extras",
-            "Updated": "2026-11-12T17:08:15.214794+02:00",
+            "Updated": "2026-12-07T00:21:41.4651944+02:00",
             "Info": ""
         },
         {
             "Name": "zoxide",
-            "Version": "0.10.0",
+            "Version": "0.11.0",
             "Source": "main",
-            "Updated": "2026-07-06T08:37:46.5123285+03:00",
+            "Updated": "2026-12-07T00:21:49.173051+02:00",
             "Info": ""
         }
     ]

@@ -9,13 +9,13 @@
     // prev.lib.optionalAttrs prev.stdenv.hostPlatform.isLinux {
       openfoam = final.callPackage ../../packages/openfoam/package.nix {
         version = "dev";
-        rev = "20261113";
-        hash = "sha256-y7cToJwmSk19WoWX26lF74z4XI3ww4gFtdXhZU3agys=";
+        rev = "20261214";
+        hash = "sha256-S6yc5VET1UFmUUr13/EQ3+QWXcuMM33QNscXsfiFMpc=";
       };
       openfoam14 = final.callPackage ../../packages/openfoam/package.nix {
         version = "14";
-        rev = "64cfdf5481e1";
-        hash = "sha256-Q1xCluGVS/cD1bQmM234bi2N1AD4Gex+e+jaep/uRUI=";
+        rev = "019a5054f840";
+        hash = "sha256-gVQGOO3MFx6FErPkbBJMpWzRNJH9rvTRwPOHXMeKB0s=";
       };
     };
 
