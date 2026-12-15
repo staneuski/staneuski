@@ -118,6 +118,9 @@ fzf --man >"${MISE_TOOL_INSTALL_PATH}/man/man1/fzf.1"
 version = "latest"
 os = ["linux", "macos"]
 
+[tools.node]
+version = "lts"
+
 [tools.lazygit]
 version = "latest"
 os = ["linux", "macos"]
