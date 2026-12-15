@@ -7,12 +7,12 @@
 }:
 
 let
-  version = "8.0.0";
+  version = "8.1.0";
   baseUrl = "https://sourceforge.net/projects/coolprop/files/CoolProp/${version}/shared_library";
 
   header = fetchurl {
     url = "${baseUrl}/CoolPropLib.h";
-    hash = "sha256-PGvW4d9XR6P2Ho00DioABv5wHBmZig5JEXwb+qP8+Y8=";
+    hash = "sha256-5Gvx9qaeItJ54k39qrYM16aZ1/QZDiGp2FP8Azv18WQ=";
   };
 
   libName = "libCoolProp${stdenv.hostPlatform.extensions.sharedLibrary}";
@@ -21,12 +21,12 @@ let
     if stdenv.hostPlatform.isDarwin then
       fetchurl {
         url = "${baseUrl}/Darwin/64bit/${libName}";
-        hash = "sha256-P+Gm6xgKb7hXMrVRJhesQ2Qtvzt19WiDDC0vurzgOm0=";
+        hash = "sha256-AV3Q+xNwb00pZRe8Bv23t2BKRG5ppngxLDuOpzYqaPY=";
       }
     else
       fetchurl {
         url = "${baseUrl}/Linux/64bit/${libName}";
-        hash = "sha256-+VSKnSxX4B8kWhwvizzSgJ8MFrX2vsPOfjTs37SMHIM=";
+        hash = "sha256-xfz86FQSCofY+4fCQTsqGEhRLPYIEM6zGEu9pYTG3Rc=";
       };
 in
 stdenvNoCC.mkDerivation {
@@ -47,6 +47,9 @@ stdenvNoCC.mkDerivation {
 
     cp ${library} "$out/lib/${libName}"
     chmod +x "$out/lib/${libName}"
+  '' + lib.optionalString stdenv.hostPlatform.isLinux ''
+    # the prebuilt library's SONAME is libCoolProp.so.<major>
+    ln -s "${libName}" "$out/lib/${libName}.${lib.versions.major version}"
   '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
     install_name_tool -id "$out/lib/${libName}" "$out/lib/${libName}"
   '' + ''
