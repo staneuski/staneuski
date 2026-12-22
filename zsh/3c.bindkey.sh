@@ -1,8 +1,4 @@
-bindkey -e
-
 #: Open buffer line in editor
-autoload -Uz edit-command-line
-zle -N edit-command-line
 bindkey '^Xe' edit-command-line
 bindkey '^X^E' edit-command-line
 

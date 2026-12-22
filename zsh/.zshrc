@@ -6,6 +6,8 @@
 #: }}}
 
 #: Environment {{{
+bindkey -e
+
 #: Plugin manager (zinit)
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
 if [ ! -d "${ZINIT_HOME}" ]; then
@@ -105,9 +107,6 @@ zinit wait'2a' lucid light-mode for \
     atload'_zsh_autosuggest_start' \
   zsh-users/zsh-autosuggestions
 
-zinit wait'3a' lucid for \
-    is-snippet id-as'bindkey' \
-  "${ZDOTDIR}/"*".bindkey.sh"
 zinit wait'3b' lucid light-mode for \
     is-snippet id-as'autoload' \
   "${ZDOTDIR}/"*".autoload.sh" \
@@ -137,4 +136,7 @@ zinit wait'3b' lucid light-mode for \
     atload"alias -g Y='| yq'" \
   @zdharma-continuum/null \
   MichaelAquilina/zsh-you-should-use
+zinit wait'3c' lucid for \
+    is-snippet id-as'bindkey' \
+  "${ZDOTDIR}/"*".bindkey.sh"
 #: }}}

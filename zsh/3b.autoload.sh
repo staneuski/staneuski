@@ -1,3 +1,6 @@
+autoload -Uz edit-command-line
+zle -N edit-command-line
+
 autoload -Uz add-zsh-hook
 
 function chpwd-python-venv() {
@@ -47,7 +50,7 @@ function chpwd-nix-develop() {
   if [[ -n "${NIX_DEVELOP_DIR}" ]]; then
     if [[ "${PWD:A}" != "${NIX_DEVELOP_DIR:A}" && "${PWD:A}" != "${NIX_DEVELOP_DIR:A}"/* ]]; then
       [[ -n "${NIX_DEVELOP_PWD_FILE}" ]] &&
-        print -r -- "${PWD}" >| "${NIX_DEVELOP_PWD_FILE}"
+        print -r -- "${PWD}" >|"${NIX_DEVELOP_PWD_FILE}"
       exit
     fi
     return
