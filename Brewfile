@@ -1,27 +1,32 @@
 # https://docs.brew.sh/Brew-Bundle-and-Brewfile
 # https://gist.github.com/ChristopherA/a579274536aab36ea9966f301ff14f3f
 
-tap "homebrew/bundle"
+#: nix/modules/common/default.nix {{{
+cask "font-jetbrains-mono-nerd-font"
 
-brew "openssl@3"
-
-brew "bat"
-brew "entr"
-brew "eza"
-brew "fzf"
-brew "gcc"
+#: common, CLI
+brew "git"
 brew "git-lfs"
+brew "htop"
+
+#: mise, CLI
+brew "atuin"
+# cask "claude-code"
+cask "copilot-cli"
+brew "bat"
+brew "eza"
+brew "fd"
+brew "fzf"
 brew "jq"
+brew "neovim"
 brew "lazygit"
 brew "lf"
-brew "numpy"
-brew "perl"
-brew "pigz"
-brew "python@3.13", link: :overwrite
+brew "opencode"
 brew "rclone"
-brew "rip2"
 brew "ripgrep"
 brew "starship"
-brew "virtualenv"
+brew "uv"
+brew "yazi"
 brew "yq"
 brew "zoxide"
+#: }}}

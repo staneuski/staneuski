@@ -3,13 +3,13 @@
         {
             "Name": "main",
             "Source": "https://github.com/ScoopInstaller/Main",
-            "Updated": "2026-12-15T06:30:57+02:00",
-            "Manifests": 1756
+            "Updated": "2026-12-23T14:28:37+02:00",
+            "Manifests": 1765
         },
         {
             "Name": "extras",
             "Source": "https://github.com/ScoopInstaller/Extras",
-            "Updated": "2026-12-15T06:31:32+02:00",
+            "Updated": "2026-12-23T14:28:40+02:00",
             "Manifests": 2483
         },
         {
@@ -36,9 +36,9 @@
         },
         {
             "Name": "anydesk",
-            "Version": "9.8.5",
+            "Version": "9.8.6",
             "Source": "extras",
-            "Updated": "2026-12-07T00:10:37.9578957+02:00",
+            "Updated": "2026-12-17T15:24:25.6333215+02:00",
             "Info": ""
         },
         {
@@ -50,9 +50,9 @@
         },
         {
             "Name": "atuin",
-            "Version": "18.28.0",
+            "Version": "18.29.0",
             "Source": "main",
-            "Updated": "2026-12-12T16:53:07.8450266+02:00",
+            "Updated": "2026-12-20T21:45:22.420696+02:00",
             "Info": ""
         },
         {
@@ -77,38 +77,31 @@
             "Info": ""
         },
         {
-            "Name": "claude-code",
-            "Version": "2.1.347",
-            "Source": "main",
-            "Updated": "2026-12-15T09:06:54.5065366+02:00",
-            "Info": ""
-        },
-        {
             "Name": "cmake",
-            "Version": "4.5.1",
+            "Version": "4.5.2",
             "Source": "main",
-            "Updated": "2026-11-20T15:32:16.3005622+02:00",
+            "Updated": "2026-12-20T21:48:44.0749139+02:00",
             "Info": ""
         },
         {
             "Name": "conan",
-            "Version": "2.35.0",
+            "Version": "2.36.0",
             "Source": "main",
-            "Updated": "2026-12-02T09:42:20.2493998+02:00",
+            "Updated": "2026-12-23T15:59:10.3230867+02:00",
             "Info": ""
         },
         {
             "Name": "copilot-cli",
-            "Version": "1.0.126",
+            "Version": "1.0.129",
             "Source": "main",
-            "Updated": "2026-12-15T09:07:24.252712+02:00",
+            "Updated": "2026-12-23T16:05:27.8478752+02:00",
             "Info": ""
         },
         {
             "Name": "curl",
-            "Version": "8.24.0_1",
+            "Version": "8.24.0_4",
             "Source": "main",
-            "Updated": "2026-12-10T16:29:19.7359269+02:00",
+            "Updated": "2026-12-23T15:59:15.2618819+02:00",
             "Info": ""
         },
         {
@@ -232,9 +225,9 @@
         },
         {
             "Name": "mise",
-            "Version": "2026.12.8",
+            "Version": "2026.12.15",
             "Source": "main",
-            "Updated": "2026-12-15T09:07:52.7128995+02:00",
+            "Updated": "2026-12-23T15:59:48.533852+02:00",
             "Info": ""
         },
         {
@@ -253,16 +246,16 @@
         },
         {
             "Name": "nodejs",
-            "Version": "26.15.0",
+            "Version": "26.15.1",
             "Source": "main",
-            "Updated": "2026-12-10T16:30:39.664833+02:00",
+            "Updated": "2026-12-23T16:05:42.4434765+02:00",
             "Info": ""
         },
         {
             "Name": "opencode",
-            "Version": "2.5.1",
+            "Version": "2.6.7",
             "Source": "main",
-            "Updated": "2026-12-12T16:56:28.7207281+02:00",
+            "Updated": "2026-12-23T16:00:15.8948351+02:00",
             "Info": ""
         },
         {
@@ -274,9 +267,9 @@
         },
         {
             "Name": "PowerToys",
-            "Version": "0.102.3290.0",
+            "Version": "0.103.3551.0",
             "Source": "extras",
-            "Updated": "2026-12-02T09:47:56.5796693+02:00",
+            "Updated": "2026-12-23T16:01:46.4585857+02:00",
             "Info": ""
         },
         {
@@ -302,9 +295,9 @@
         },
         {
             "Name": "starship",
-            "Version": "1.28.0",
+            "Version": "1.28.1",
             "Source": "main",
-            "Updated": "2026-12-07T00:18:27.6517565+02:00",
+            "Updated": "2026-12-20T21:50:24.1062583+02:00",
             "Info": ""
         },
         {
@@ -323,9 +316,9 @@
         },
         {
             "Name": "uv",
-            "Version": "0.13.15",
+            "Version": "0.14.0",
             "Source": "main",
-            "Updated": "2026-12-12T16:56:43.155282+02:00",
+            "Updated": "2026-12-20T21:50:32.7267697+02:00",
             "Info": ""
         },
         {
@@ -351,9 +344,9 @@
         },
         {
             "Name": "vscode",
-            "Version": "1.150.0",
+            "Version": "1.151.1",
             "Source": "extras",
-            "Updated": "2026-12-10T16:32:19.7090772+02:00",
+            "Updated": "2026-12-20T21:51:50.7567107+02:00",
             "Info": ""
         },
         {
@@ -379,9 +372,9 @@
         },
         {
             "Name": "zotero",
-            "Version": "10.0.10",
+            "Version": "11.0",
             "Source": "extras",
-            "Updated": "2026-12-07T00:21:41.4651944+02:00",
+            "Updated": "2026-12-23T16:02:24.3788866+02:00",
             "Info": ""
         },
         {

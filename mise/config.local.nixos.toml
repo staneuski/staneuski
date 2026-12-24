@@ -1,7 +1,10 @@
 [settings]
 disable_tools = [
-    # nix/modules/common/default.nix
+    #: nix/modules/common/default.nix {{{
+    #: mise, CLI
     "atuin",
+    # "claude-code",
+    # "github-copilot-cli",
     "bat",
     "eza",
     "fd",
@@ -9,6 +12,7 @@ disable_tools = [
     "neovim",
     "lazygit",
     "lf",
+    # "opencode",
     "rclone",
     "ripgrep",
     "starship",
@@ -16,4 +20,5 @@ disable_tools = [
     "yazi",
     "yq",
     "zoxide",
+    #: }}}
 ]
