@@ -3,14 +3,14 @@
         {
             "Name": "main",
             "Source": "https://github.com/ScoopInstaller/Main",
-            "Updated": "2026-12-23T14:28:37+02:00",
-            "Manifests": 1765
+            "Updated": "2026-12-28T18:24:50+02:00",
+            "Manifests": 1766
         },
         {
             "Name": "extras",
             "Source": "https://github.com/ScoopInstaller/Extras",
-            "Updated": "2026-12-23T14:28:40+02:00",
-            "Manifests": 2483
+            "Updated": "2026-12-28T18:25:26+02:00",
+            "Manifests": 2484
         },
         {
             "Name": "nerd-fonts",
@@ -99,9 +99,9 @@
         },
         {
             "Name": "curl",
-            "Version": "8.24.0_4",
+            "Version": "8.24.0_5",
             "Source": "main",
-            "Updated": "2026-12-23T15:59:15.2618819+02:00",
+            "Updated": "2026-12-28T18:39:31.5111679+02:00",
             "Info": ""
         },
         {
@@ -113,9 +113,9 @@
         },
         {
             "Name": "doublecmd",
-            "Version": "1.2.12",
+            "Version": "1.2.13",
             "Source": "extras",
-            "Updated": "2026-12-12T16:55:14.2673171+02:00",
+            "Updated": "2026-12-28T18:39:49.6605689+02:00",
             "Info": "32bit"
         },
         {
@@ -134,9 +134,9 @@
         },
         {
             "Name": "fzf",
-            "Version": "0.76.0",
+            "Version": "0.77.0",
             "Source": "main",
-            "Updated": "2026-12-15T09:07:28.3161896+02:00",
+            "Updated": "2026-12-28T18:39:52.4620515+02:00",
             "Info": ""
         },
         {
@@ -190,9 +190,9 @@
         },
         {
             "Name": "lazygit",
-            "Version": "0.68.0",
+            "Version": "0.69.0",
             "Source": "extras",
-            "Updated": "2026-12-14T09:27:48.382203+02:00",
+            "Updated": "2026-12-28T18:39:56.7463365+02:00",
             "Info": ""
         },
         {
@@ -225,9 +225,9 @@
         },
         {
             "Name": "mise",
-            "Version": "2026.12.15",
+            "Version": "2026.12.21",
             "Source": "main",
-            "Updated": "2026-12-23T15:59:48.533852+02:00",
+            "Updated": "2026-12-28T18:40:59.4286363+02:00",
             "Info": ""
         },
         {
