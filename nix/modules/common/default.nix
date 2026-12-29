@@ -99,6 +99,7 @@
         git-lfs
         gnupg
         htop
+        m4
         nixfmt-tree
         sops
         stow
